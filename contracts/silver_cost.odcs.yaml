@@ -1,0 +1,167 @@
+# Open Data Contract Standard (ODCS) v3. Checked by `ldk replay` (group 5).
+apiVersion: v3.0.2
+kind: DataContract
+id: urn:ldk:contract:silver_cost
+name: silver_cost
+version: 1.0.0
+status: active
+domain: FinOps
+dataProduct: Legacy Defuse Kit - Trust Ledger
+description:
+  purpose: Ready-for-Gold contract of lh_silver.dbo.silver_cost (Trust Ledger entity `cost`), written by nb_silver_cost.
+  usage: Read by usp_build_gold (wh_gold) and the sm_finops Direct Lake model.
+  limitations: Rows that break a row rule are in lh_trust.meta_quarantine / meta_merge_log, never here. Properties list the columns the offline replay also produces; the Fabric table adds audit and AI-review columns (see docs/data/source-to-target.md).
+team:
+- username: vardges.bokhyan
+  role: Data product owner
+servers:
+- server: fabric
+  type: custom
+  description: Microsoft Fabric lakehouse lh_silver (OneLake, Delta)
+- server: offline-replay
+  type: local
+  description: ldk replay (pandas), see src/ldk
+schema:
+- name: silver_cost
+  physicalName: lh_silver.dbo.silver_cost
+  logicalType: object
+  physicalType: table
+  properties:
+  - name: charge_date
+    logicalType: date
+    required: true
+    description: parse ISO / MM/dd/yyyy HH:mm -> date
+    tags:
+    - dq:C11
+  - name: provider
+    logicalType: string
+    required: true
+    description: copy
+  - name: sub_account_id
+    logicalType: string
+    required: true
+    description: copy (join key
+    tags:
+    - dq:C12
+  - name: scope_key
+    logicalType: string
+    required: false
+    description: 'Azure: resource group from ResourceId, else x_ResourceGroupName; Google Cloud: SubAccountId; lower-case'
+    tags:
+    - dq:C10
+  - name: resource_id
+    logicalType: string
+    required: false
+    description: copy
+  - name: resource_name
+    logicalType: string
+    required: false
+    description: copy
+  - name: service_name
+    logicalType: string
+    required: false
+    description: copy; non-standard names -> gated ai.classify (AI path only)
+    tags:
+    - dq:C06
+  - name: service_category
+    logicalType: string
+    required: false
+    description: copy; empty -> from service name (AI path only)
+    tags:
+    - dq:C06
+  - name: charge_category
+    logicalType: string
+    required: true
+    description: copy
+  - name: application_code
+    logicalType: string
+    required: false
+    description: CMDB owner of scope_key, else application tag by rules (key variants, code suffix, exact name), else gated AI
+    tags:
+    - dq:C02
+    - dq:C03
+    - dq:C04
+  - name: cost_center
+    logicalType: string
+    required: false
+    description: lookup by application_code (CMDB wins over the cost-center tag)
+    tags:
+    - dq:C05
+  - name: allocation_method
+    logicalType: string
+    required: true
+    description: CMDB_SCOPE | TAG_RULE | NO_RESOURCE (commitment / credit) | UNALLOCATED
+  - name: billed_cost
+    logicalType: number
+    required: true
+    description: strict numeric parse (invoice view)
+  - name: effective_cost
+    logicalType: number
+    required: true
+    description: strict numeric parse (chargeback view)
+  - name: list_cost
+    logicalType: number
+    required: false
+    description: strict numeric parse
+  - name: is_shadow_it
+    logicalType: boolean
+    required: true
+    description: scope_key not in silver_cmdb_scopes
+    tags:
+    - dq:C08
+  - name: is_zombie_spend
+    logicalType: boolean
+    required: true
+    description: CMDB status Deleted and charge_date after the deletion date
+    tags:
+    - dq:C07
+  - name: _row_hash
+    logicalType: string
+    required: true
+    description: 'Lineage key: sha256 of the Bronze row''s data columns. Joins to meta_quarantine / meta_merge_log.'
+    primaryKey: true
+  quality:
+  - name: charge_date_present
+    type: custom
+    engine: ldk
+    implementation: charge_date.notna()
+    description: 'SQL: charge_date IS NOT NULL (enforced as materialized lake view CHECK ... ON MISMATCH FAIL in nb_silver_contract)'
+    mustBe: 0
+    unit: rows violating
+  - name: amounts_present
+    type: custom
+    engine: ldk
+    implementation: billed_cost.notna() & effective_cost.notna()
+    description: 'SQL: billed_cost IS NOT NULL AND effective_cost IS NOT NULL (enforced as materialized lake view CHECK ... ON MISMATCH FAIL in
+      nb_silver_contract)'
+    mustBe: 0
+    unit: rows violating
+  - name: allocation_method_known
+    type: custom
+    engine: ldk
+    implementation: allocation_method.isin(['CMDB_SCOPE','TAG_RULE','AI','NO_RESOURCE (commitment / credit)','UNALLOCATED'])
+    description: 'SQL: allocation_method IN (''CMDB_SCOPE'',''TAG_RULE'',''AI'',''NO_RESOURCE (commitment / credit)'',''UNALLOCATED'')'
+    mustBe: 0
+    unit: rows violating
+  - name: attributed_has_code
+    type: custom
+    engine: ldk
+    implementation: (allocation_method != 'CMDB_SCOPE') | application_code.notna()
+    description: 'SQL: allocation_method <> ''CMDB_SCOPE'' OR application_code IS NOT NULL'
+    mustBe: 0
+    unit: rows violating
+  - name: lineage_kept
+    type: custom
+    engine: ldk
+    implementation: _row_hash.notna()
+    description: 'SQL: _row_hash IS NOT NULL (enforced as materialized lake view CHECK ... ON MISMATCH FAIL in nb_silver_contract)'
+    mustBe: 0
+    unit: rows violating
+slaProperties:
+- property: latency
+  value: 1
+  unit: d
+  description: refreshed by one_pipeline_to_rule_them_all
+- property: completeness
+  value: rows_in = rows_out + quarantined + merged
+  description: Trust Ledger check 2

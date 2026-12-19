@@ -1,8 +1,21 @@
 # Legacy Defuse Kit
 
+[![ci](https://github.com/EPAM-Fabric-Hackhathon/de-dust2/actions/workflows/ci.yml/badge.svg)](https://github.com/EPAM-Fabric-Hackhathon/de-dust2/actions/workflows/ci.yml)
+
 **AI-Accelerated Legacy-to-Fabric Modernization Factory**, team **de_dust2**. Zontique Corp's cost, CMDB, budget, license and backup data move out of five legacy systems into Microsoft Fabric, are cleaned with rules and gated AI, and a Trust Ledger proves that nothing was lost.
 
 ![Architecture](docs/diagrams/architecture.png)
+
+## Prove it in one minute (no Fabric needed)
+
+```bash
+pip install -e ".[dev]"
+make data replay verify      # 5 legacy systems -> Bronze -> Silver -> Gold -> 86 checks -> sealed certificate
+```
+
+Expected: `86/86 checks PASS -> ISSUED`, `self-test: 9/9 planted defects caught`. The rules path of the Fabric
+notebooks is replayed in pandas (`src/ldk`). AI steps run only in Fabric. See [offline replay](docs/offline-replay.md).
+Docs for every role: [docs/README.md](docs/README.md) · [executive summary](docs/executive-summary.md).
 
 ## Results
 
@@ -12,6 +25,8 @@
 | Effective cost vs answer key | $2,581,544.80, matches to the cent (the legacy report showed $1.90M) |
 | Unallocated cost vs answer key | Matches in 33 of 34 months; Sep 2026 differs by $9.47 (attributed by CMDB scope where the key leaves it unallocated) |
 | Pipeline `one_pipeline_to_rule_them_all` | Daily, green; every run audited in `meta_pipeline_runs` |
+| Offline replay (`make replay`, CI on every push) | 86 / 86: 35 ledger + 17 answer-key accuracy + 34 data-contract checks; 9 / 9 planted failures caught |
+| Planted defect types handled | 50 / 50 ([DQ catalogue](docs/data/dq-rules.md)) |
 
 ## What runs where
 
@@ -37,7 +52,12 @@ Details: [docs/architecture.md](docs/architecture.md) (as built, incl. *Blueprin
 | `generators/generate_zontique.py` | Creates the five legacy systems with planted defects (seed 42) |
 | `legacy/snowflake/zontique_legacy.sql` | Builds the Snowflake legacy database `ZONTIQUE_LEGACY` (cost, CMDB, budget) and its legacy views |
 | `answer-keys/` | Ground truth, used only for scoring by `nb_ai_score` (see its README) |
-| `docs/` | Architecture (as built), Trust Ledger contract, Foundry agent setup, blueprint and SAD (the submitted plan), data catalog (`docs/data-generation/README.md`), diagrams |
+| `docs/` | [Index](docs/README.md): architecture, ADRs, control matrix, runbook, security, responsible AI, limitations, demo script; `docs/data/`: profiling, source-to-target, DQ rules, lineage, KPI catalogue, data dictionary |
+| `src/ldk/` | Offline replay of the rules path, reconciliation, data-contract checks, run certificate, profiling, S2T and catalog generators (`ldk --help`) |
+| `mapping/` | Source-to-target mapping (YAML), the source of `docs/data/source-to-target.md` and the CI drift gate |
+| `contracts/` | ODCS v3 data contracts for 7 Silver tables, enforced by `ldk replay` (mirrors the materialized lake view CHECKs) |
+| `tests/`, `.github/workflows/ci.yml`, `Makefile` | 44 pytest tests; CI: lint, tests, regenerate + replay + certificate, drift gates, secret scan, link check |
+| `evidence/replay/` | A committed sample run: certificate and Trust Ledger CSVs |
 | `data/generated/` | Generated data files, not committed |
 
 ## Rebuild the legacy world

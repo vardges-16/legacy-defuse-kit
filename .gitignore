@@ -1,3 +1,12 @@
 
 # generated legacy data (recreate: python generators/generate_zontique.py data/generated)
 data/generated/
+
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+# CI-only evidence (the committed sample run is evidence/replay)
+evidence/ci/

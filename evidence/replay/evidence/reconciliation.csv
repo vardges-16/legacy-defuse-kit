@@ -1,0 +1,87 @@
+group,entity,check,left,right,difference,status,note
+1,cost,1 rows: source = bronze,275649.0,275649.0,0.0,PASS,rows delivered by the source system
+1,cost,1 amount: source = bronze,2584712.12,2584712.11952,0.00048,PASS,control amount delivered by the source
+2,cost,2 rows: bronze = silver + quarantined + merged,275649.0,275649.0,0.0,PASS,"silver 275372, quarantined 0, merged 277"
+2,cost,2 rows: bronze rows not found anywhere = 0,0.0,0.0,0.0,PASS,"row hash not in silver, quarantine or merge log"
+2,cost,2 amount: bronze = silver + quarantined + merged,2584712.11952,2584712.11952,0.0,PASS,silver amount before corrections
+3,cost,3 amount: silver = gold,2581544.8044950003,2581544.8044950003,0.0,PASS,
+1,budget,1 rows: source = bronze,577.0,577.0,0.0,PASS,rows delivered by the source system
+1,budget,1 amount: source = bronze,2657478.65,2657478.65,0.0,PASS,control amount delivered by the source
+2,budget,2 rows: bronze = silver + quarantined + merged,577.0,577.0,0.0,PASS,"silver 573, quarantined 1, merged 3"
+2,budget,2 rows: bronze rows not found anywhere = 0,0.0,0.0,0.0,PASS,"row hash not in silver, quarantine or merge log"
+2,budget,2 amount: bronze = silver + quarantined + merged,2657478.65,2657478.65,0.0,PASS,silver amount before corrections
+3,budget,3 amount: silver = gold,2661100.0,2661100.0,0.0,PASS,
+1,cmdb_assets,1 rows: source = bronze,123.0,123.0,0.0,PASS,rows delivered by the source system
+2,cmdb_assets,2 rows: bronze = silver + quarantined + merged,123.0,123.0,0.0,PASS,"silver 119, quarantined 0, merged 4"
+2,cmdb_assets,2 rows: bronze rows not found anywhere = 0,0.0,0.0,0.0,PASS,"row hash not in silver, quarantine or merge log"
+1,cmdb_asset_groups,1 rows: source = bronze,21.0,21.0,0.0,PASS,rows delivered by the source system
+2,cmdb_asset_groups,2 rows: bronze = silver + quarantined + merged,21.0,21.0,0.0,PASS,"silver 20, quarantined 0, merged 1"
+2,cmdb_asset_groups,2 rows: bronze rows not found anywhere = 0,0.0,0.0,0.0,PASS,"row hash not in silver, quarantine or merge log"
+1,vm_backup_jobs,1 rows: source = bronze,11098.0,11098.0,0.0,PASS,rows delivered by the source system
+2,vm_backup_jobs,2 rows: bronze = silver + quarantined + merged,11098.0,11098.0,0.0,PASS,"silver 9512, quarantined 55, merged 1531"
+2,vm_backup_jobs,2 rows: bronze rows not found anywhere = 0,0.0,0.0,0.0,PASS,"row hash not in silver, quarantine or merge log"
+1,vm_backup_storage,1 rows: source = bronze,2395.0,2395.0,0.0,PASS,rows delivered by the source system
+2,vm_backup_storage,2 rows: bronze = silver + quarantined + merged,2395.0,2395.0,0.0,PASS,"silver 2395, quarantined 0, merged 0"
+2,vm_backup_storage,2 rows: bronze rows not found anywhere = 0,0.0,0.0,0.0,PASS,"row hash not in silver, quarantine or merge log"
+2,vm_backup_storage,2 amount: bronze = silver + quarantined + merged,76760.25,76760.25,0.0,PASS,silver amount before corrections
+3,vm_backup_storage,3 amount: silver = gold,76760.25,76760.25,0.0,PASS,
+1,license_products,1 rows: source = bronze,8.0,8.0,0.0,PASS,rows delivered by the source system
+2,license_products,2 rows: bronze = silver + quarantined + merged,8.0,8.0,0.0,PASS,"silver 8, quarantined 0, merged 0"
+2,license_products,2 rows: bronze rows not found anywhere = 0,0.0,0.0,0.0,PASS,"row hash not in silver, quarantine or merge log"
+1,license_entitlements,1 rows: source = bronze,13.0,13.0,0.0,PASS,rows delivered by the source system
+2,license_entitlements,2 rows: bronze = silver + quarantined + merged,13.0,13.0,0.0,PASS,"silver 13, quarantined 0, merged 0"
+2,license_entitlements,2 rows: bronze rows not found anywhere = 0,0.0,0.0,0.0,PASS,"row hash not in silver, quarantine or merge log"
+1,license_installations,1 rows: source = bronze,177.0,177.0,0.0,PASS,rows delivered by the source system
+2,license_installations,2 rows: bronze = silver + quarantined + merged,177.0,177.0,0.0,PASS,"silver 174, quarantined 0, merged 3"
+2,license_installations,2 rows: bronze rows not found anywhere = 0,0.0,0.0,0.0,PASS,"row hash not in silver, quarantine or merge log"
+4,cost,4 rows after de-duplication = answer key,275372.0,275372.0,0.0,PASS,
+4,cost,4 billed cost = answer key,2581544.8,2581544.8,0.0,PASS,
+4,cost,4 effective cost = answer key,2581544.8,2581544.8,0.0,PASS,
+4,cost,4 unallocated cost by month = answer key (months without a gap),201830.37,201830.37,0.0,PASS,"33 months; the key estimates the missing day, the pipeline flags it"
+4,cost,4 missing Google Cloud day found = answer key,1.0,1.0,0.0,PASS,gaps logged: 2026-09-14
+4,cost,4 zombie-spend scopes = answer key,0.0,0.0,0.0,PASS,"4 found, 4 expected"
+4,cost,4 shadow-IT scopes = answer key,0.0,0.0,0.0,PASS,"7 found, 7 expected"
+4,budget,4 budget plan lines = answer key,576.0,576.0,0.0,PASS,silver + 1 quarantined + 2 missing months
+4,budget,4 budget by fiscal year and cost center = answer key,0.0,0.0,0.0,PASS,"39 pairs compared; left out: 0410, 2150, 3600 (flagged, quarantined or gap)"
+4,cmdb_assets,4 applications = answer key,20.0,20.0,0.0,PASS,
+4,cmdb_assets,4 scopes = answer key,99.0,99.0,0.0,PASS,
+4,cmdb_asset_groups,4 asset groups = answer key,20.0,20.0,0.0,PASS,
+4,license_installations,4 managed installations = answer key,169.0,169.0,0.0,PASS,"after de-duplication, hosts found in FOCUS"
+4,license_installations,4 double-licensed VMs = answer key,0.0,0.0,0.0,PASS,4 found
+4,license_entitlements,4 annual entitlement cost = answer key,1139080.0,1139080.0,0.0,PASS,
+4,vm_backup_storage,4 backup storage cost = answer key,76760.25,76760.25,0.0,PASS,
+4,vm_backup_storage,4 orphaned backup cost = answer key,367.2,367.2,0.0,PASS,
+5,silver_backup_jobs,"5 contract: schema (columns present, required not null)",0.0,0.0,0.0,PASS,15 columns
+5,silver_backup_jobs,5 contract: job_id_present,0.0,0.0,0.0,PASS,SQL: job_id IS NOT NULL (enforced as materialized lake view CHECK ... ON MISMATCH FAIL in nb_silver_contract)
+5,silver_backup_jobs,5 contract: job_id_unique,0.0,0.0,0.0,PASS,SQL: count(*) = count(distinct job_id)
+5,silver_backup_jobs,5 contract: completed_has_size,0.0,0.0,0.0,PASS,SQL: status <> 'Completed' OR backup_size_gb > 0 (enforced as materialized lake view CHECK ... ON MISMATCH FAIL in nb_silver_contract)
+5,silver_backup_jobs,5 contract: lineage_kept,0.0,0.0,0.0,PASS,SQL: _row_hash IS NOT NULL (enforced as materialized lake view CHECK ... ON MISMATCH FAIL in nb_silver_contract)
+5,silver_backup_storage,"5 contract: schema (columns present, required not null)",0.0,0.0,0.0,PASS,14 columns
+5,silver_backup_storage,5 contract: cost_not_negative,0.0,0.0,0.0,PASS,SQL: storage_cost_usd >= 0
+5,silver_backup_storage,5 contract: one_row_per_vm_month,0.0,0.0,0.0,PASS,"SQL: count(*) = count(distinct vm_name, month)"
+5,silver_backup_storage,5 contract: lineage_kept,0.0,0.0,0.0,PASS,SQL: _row_hash IS NOT NULL
+5,silver_budget,"5 contract: schema (columns present, required not null)",0.0,0.0,0.0,PASS,12 columns
+5,silver_budget,5 contract: month_present,0.0,0.0,0.0,PASS,SQL: budget_month IS NOT NULL (enforced as materialized lake view CHECK ... ON MISMATCH FAIL in nb_silver_contract)
+5,silver_budget,5 contract: amount_positive,0.0,0.0,0.0,PASS,SQL: budget_cost_usd >= 0 (enforced as materialized lake view CHECK ... ON MISMATCH FAIL in nb_silver_contract)
+5,silver_budget,5 contract: cost_center_4_digits,0.0,0.0,0.0,PASS,SQL: length(cost_center_code) = 4 (enforced as materialized lake view CHECK ... ON MISMATCH FAIL in nb_silver_contract)
+5,silver_budget,5 contract: one_line_per_cc_month,0.0,0.0,0.0,PASS,"SQL: count(*) = count(distinct cost_center_code, budget_month)"
+5,silver_budget,5 contract: lineage_kept,0.0,0.0,0.0,PASS,SQL: _row_hash IS NOT NULL (enforced as materialized lake view CHECK ... ON MISMATCH FAIL in nb_silver_contract)
+5,silver_cmdb_applications,"5 contract: schema (columns present, required not null)",0.0,0.0,0.0,PASS,15 columns
+5,silver_cmdb_applications,5 contract: code_unique,0.0,0.0,0.0,PASS,SQL: count(*) = count(distinct application_code)
+5,silver_cmdb_applications,5 contract: no_plain_email,0.0,0.0,0.0,PASS,SQL: owner_email_hash NOT LIKE '%@%'
+5,silver_cmdb_applications,5 contract: cost_center_4_digits,0.0,0.0,0.0,PASS,SQL: cost_center IS NULL OR length(cost_center) = 4
+5,silver_cmdb_applications,5 contract: lineage_kept,0.0,0.0,0.0,PASS,SQL: _row_hash IS NOT NULL
+5,silver_cmdb_scopes,"5 contract: schema (columns present, required not null)",0.0,0.0,0.0,PASS,15 columns
+5,silver_cmdb_scopes,5 contract: scope_name_lower,0.0,0.0,0.0,PASS,SQL: scope_name = lower(scope_name) (enforced as materialized lake view CHECK ... ON MISMATCH FAIL in nb_silver_contract)
+5,silver_cmdb_scopes,5 contract: scope_name_unique,0.0,0.0,0.0,PASS,SQL: count(*) = count(distinct scope_name)
+5,silver_cmdb_scopes,5 contract: lineage_kept,0.0,0.0,0.0,PASS,SQL: _row_hash IS NOT NULL (enforced as materialized lake view CHECK ... ON MISMATCH FAIL in nb_silver_contract)
+5,silver_cost,"5 contract: schema (columns present, required not null)",0.0,0.0,0.0,PASS,18 columns
+5,silver_cost,5 contract: charge_date_present,0.0,0.0,0.0,PASS,SQL: charge_date IS NOT NULL (enforced as materialized lake view CHECK ... ON MISMATCH FAIL in nb_silver_contract)
+5,silver_cost,5 contract: amounts_present,0.0,0.0,0.0,PASS,SQL: billed_cost IS NOT NULL AND effective_cost IS NOT NULL (enforced as materialized lake view CHECK ... ON MISMATCH FAIL in nb_silver_contract)
+5,silver_cost,5 contract: allocation_method_known,0.0,0.0,0.0,PASS,"SQL: allocation_method IN ('CMDB_SCOPE','TAG_RULE','AI','NO_RESOURCE (commitment / credit)','UNALLOCATED')"
+5,silver_cost,5 contract: attributed_has_code,0.0,0.0,0.0,PASS,SQL: allocation_method <> 'CMDB_SCOPE' OR application_code IS NOT NULL
+5,silver_cost,5 contract: lineage_kept,0.0,0.0,0.0,PASS,SQL: _row_hash IS NOT NULL (enforced as materialized lake view CHECK ... ON MISMATCH FAIL in nb_silver_contract)
+5,silver_license_installations,"5 contract: schema (columns present, required not null)",0.0,0.0,0.0,PASS,14 columns
+5,silver_license_installations,5 contract: installation_id_unique,0.0,0.0,0.0,PASS,SQL: count(*) = count(distinct installation_id)
+5,silver_license_installations,5 contract: product_method_known,0.0,0.0,0.0,PASS,"SQL: product_method IN ('SOURCE','RULE','AI','UNRESOLVED')"
+5,silver_license_installations,5 contract: lineage_kept,0.0,0.0,0.0,PASS,SQL: _row_hash IS NOT NULL

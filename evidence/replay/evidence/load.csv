@@ -1,0 +1,19 @@
+run_id,layer,entity,source_path,target_table,file_count,rows_in,row_count,rows_quarantined,rows_merged,amount,balanced,logged_at
+20261219T134152Z-75a3fc,bronze,vm_backup_jobs,vm-backups/jobs,bkp.backup_jobs,120.0,11098,11098,0,0,,True,2026-12-19T13:42:10+00:00
+20261219T134152Z-75a3fc,bronze,vm_backup_storage,vm-backups/storage,bkp.backup_storage,34.0,2395,2395,0,0,76760.25,True,2026-12-19T13:42:11+00:00
+20261219T134152Z-75a3fc,bronze,cost,FOCUS_COST,FOCUS_COST,,275649,275649,0,0,2584712.12,True,2026-12-19T13:42:11+00:00
+20261219T134152Z-75a3fc,bronze,cmdb_assets,ASSETS,ASSETS,,123,123,0,0,,True,2026-12-19T13:42:11+00:00
+20261219T134152Z-75a3fc,bronze,cmdb_asset_groups,ASSET_GROUPS,ASSET_GROUPS,,21,21,0,0,,True,2026-12-19T13:42:11+00:00
+20261219T134152Z-75a3fc,bronze,budget,BUDGET,BUDGET,,577,577,0,0,2657478.65,True,2026-12-19T13:42:11+00:00
+20261219T134152Z-75a3fc,bronze,license_products,license_products,license_products,,8,8,0,0,,True,2026-12-19T13:42:11+00:00
+20261219T134152Z-75a3fc,bronze,license_entitlements,license_entitlements,license_entitlements,,13,13,0,0,,True,2026-12-19T13:42:11+00:00
+20261219T134152Z-75a3fc,bronze,license_installations,installations,installations,,177,177,0,0,,True,2026-12-19T13:42:11+00:00
+20261219T134152Z-75a3fc,silver,cmdb_assets,ASSETS,silver_cmdb_applications + silver_cmdb_scopes,,123,119,0,4,,True,2026-12-19T13:42:11+00:00
+20261219T134152Z-75a3fc,silver,cmdb_asset_groups,ASSET_GROUPS,silver_cmdb_asset_groups,,21,20,0,1,,True,2026-12-19T13:42:11+00:00
+20261219T134152Z-75a3fc,silver,budget,BUDGET,silver_budget,,577,573,1,3,2661100.0,True,2026-12-19T13:42:11+00:00
+20261219T134152Z-75a3fc,silver,cost,FOCUS_COST,silver_cost,,275649,275372,0,277,2581544.8,True,2026-12-19T13:42:17+00:00
+20261219T134152Z-75a3fc,silver,vm_backup_jobs,bkp.backup_jobs,silver_backup_jobs,,11098,9512,55,1531,,True,2026-12-19T13:42:18+00:00
+20261219T134152Z-75a3fc,silver,vm_backup_storage,bkp.backup_storage,silver_backup_storage,,2395,2395,0,0,76760.25,True,2026-12-19T13:42:18+00:00
+20261219T134152Z-75a3fc,silver,license_products,license_products,silver_license_products,,8,8,0,0,,True,2026-12-19T13:42:18+00:00
+20261219T134152Z-75a3fc,silver,license_entitlements,license_entitlements,silver_license_entitlements,,13,13,0,0,,True,2026-12-19T13:42:18+00:00
+20261219T134152Z-75a3fc,silver,license_installations,installations,silver_license_installations,,177,174,0,3,,True,2026-12-19T13:42:18+00:00
