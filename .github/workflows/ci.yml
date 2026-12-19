@@ -84,5 +84,5 @@ jobs:
       - name: Relative links in Markdown resolve
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --offline --no-progress --include-fragments=false "./**/*.md"
+          args: --offline --no-progress --include-fragments=none "./**/*.md"
           fail: true
