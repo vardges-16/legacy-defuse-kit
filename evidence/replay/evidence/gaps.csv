@@ -1,0 +1,7 @@
+run_id,layer,entity,gap_type,expected_key,detail
+20261219T134152Z-75a3fc,bronze,vm_backup_jobs,MISSING_DAILY_FILE,2026-07-27,backup_jobs_20260727.csv not delivered
+20261219T134152Z-75a3fc,bronze,vm_backup_jobs,MISSING_DAILY_FILE,2026-09-21,backup_jobs_20260921.csv not delivered
+20261219T134152Z-75a3fc,bronze,vm_backup_jobs,MISSING_DAILY_FILE,2026-10-12,backup_jobs_20261012.csv not delivered
+20261219T134152Z-75a3fc,silver,budget,MISSING_MONTH,2150|2026-08,no budget line for this cost center and month
+20261219T134152Z-75a3fc,silver,budget,MISSING_MONTH,2150|2026-09,no budget line for this cost center and month
+20261219T134152Z-75a3fc,silver,cost,MISSING_DAY,Google Cloud|2026-09-14,no usage lines for this provider and day

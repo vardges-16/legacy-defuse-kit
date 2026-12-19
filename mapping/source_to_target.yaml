@@ -1,0 +1,184 @@
+# Source-to-target mapping (S2T) for the Legacy Defuse Kit.
+# One block per Trust Ledger entity: source object -> Bronze -> Silver (column level) -> Gold.
+# `ldk s2t` fails when a Silver column listed here is missing from its Fabric notebook or from the
+# offline replay, or when a Gold column is missing from usp_build_gold.sql (docs-drift gate in CI).
+# dq: defect ids from answer-keys/*/answer_key.csv that the column's rule handles.
+version: 1.0.0
+owner: de_dust2 (Vardges Bokhyan)
+entities:
+
+- entity: cost
+  source: {system: Snowflake, object: ZONTIQUE_LEGACY.COST.FOCUS_COST, format: "FOCUS 1.2 export (69 monthly files)", load: Fabric Mirroring}
+  bronze: lh_bronze.COST.FOCUS_COST (mirrored database shortcut)
+  silver: {table: lh_silver.dbo.silver_cost, notebook: nb_silver_cost, grain: one billing line, key: _row_hash}
+  gold: [wh_gold.dbo.fact_cost, wh_gold.dbo.dim_scope, wh_gold.dbo.dim_service, wh_gold.dbo.fact_budget_vs_actual]
+  row_rules:
+    - {rule: "same content (all columns but x_ExportRunId) delivered again", action: merge, reason: EXPORT_RERUN, dq: [C01]}
+    - {rule: "ChargePeriodStart unreadable", action: quarantine, reason: DATE_UNREADABLE}
+    - {rule: "BilledCost and EffectiveCost both unreadable", action: quarantine, reason: AMOUNT_UNREADABLE}
+  columns:
+    - {target: charge_date, source: ChargePeriodStart, rule: "parse ISO / MM/dd/yyyy HH:mm -> date", dq: [C11]}
+    - {target: provider, source: ProviderName, rule: copy}
+    - {target: sub_account_id, source: SubAccountId, rule: "copy; the join key, stable when the subscription is renamed", dq: [C12]}
+    - {target: scope_key, source: "ResourceId, x_ResourceGroupName, SubAccountId", rule: "Azure: resource group from ResourceId, else x_ResourceGroupName; Google Cloud: SubAccountId; lower-case", dq: [C10]}
+    - {target: resource_id, source: ResourceId, rule: copy}
+    - {target: resource_name, source: ResourceName, rule: copy}
+    - {target: service_name, source: ServiceName, rule: "copy; non-standard names -> gated ai.classify (AI path only)", dq: [C06]}
+    - {target: service_category, source: ServiceCategory, rule: "copy; empty -> from service name (AI path only)", dq: [C06]}
+    - {target: charge_category, source: ChargeCategory, rule: copy}
+    - {target: application_code, source: "Tags + CMDB scope", rule: "CMDB owner of scope_key, else application tag by rules (key variants, code suffix, exact name), else gated AI", dq: [C02, C03, C04]}
+    - {target: cost_center, source: "silver_cmdb_applications.cost_center", rule: "lookup by application_code (CMDB wins over the cost-center tag)", dq: [C05]}
+    - {target: allocation_method, source: derived, rule: "CMDB_SCOPE | TAG_RULE | NO_RESOURCE (commitment / credit) | UNALLOCATED"}
+    - {target: billed_cost, source: BilledCost, rule: "strict numeric parse (invoice view)"}
+    - {target: effective_cost, source: EffectiveCost, rule: "strict numeric parse (chargeback view)"}
+    - {target: list_cost, source: ListCost, rule: strict numeric parse}
+    - {target: is_shadow_it, source: derived, rule: "scope_key not in silver_cmdb_scopes", dq: [C08]}
+    - {target: is_zombie_spend, source: derived, rule: "CMDB status Deleted and charge_date after the deletion date", dq: [C07]}
+    - {target: _row_hash, source: all data columns, rule: "sha256 of '||'-joined values, '<null>' for nulls (lineage key)"}
+  completeness:
+    - {rule: "a provider with no usage lines on a day", gap_type: MISSING_DAY, dq: [C09]}
+
+- entity: budget
+  source: {system: Snowflake, object: ZONTIQUE_LEGACY.FIN.BUDGET, format: table, load: Fabric Mirroring}
+  bronze: lh_bronze.FIN.BUDGET (mirrored database shortcut)
+  silver: {table: lh_silver.dbo.silver_budget, notebook: nb_silver_budget, grain: cost center x month, key: "cost_center_code, budget_month"}
+  gold: [wh_gold.dbo.fact_budget, wh_gold.dbo.dim_cost_center, wh_gold.dbo.fact_budget_vs_actual]
+  row_rules:
+    - {rule: "budget_cost unreadable", action: quarantine, reason: AMOUNT_UNREADABLE}
+    - {rule: "budget_cost < 0", action: quarantine, reason: NEGATIVE_AMOUNT, dq: [B04]}
+    - {rule: "budget_month unreadable", action: quarantine, reason: MONTH_UNREADABLE}
+    - {rule: "same cost center and month twice", action: merge, reason: DUPLICATE, dq: [B01]}
+  columns:
+    - {target: cost_center_code, source: cost_center_code, rule: "left-pad to 4 digits", dq: [B02]}
+    - {target: department_code, source: department_code, rule: copy}
+    - {target: department_name, source: department_name, rule: "most frequent spelling per department_code", dq: [B08]}
+    - {target: department_name_raw, source: department_name, rule: copy (audit)}
+    - {target: fiscal_year, source: fiscal_year, rule: integer}
+    - {target: budget_month, source: budget_month, rule: "yyyy-MM-dd, MM/dd/yyyy -> first of month", dq: [B06]}
+    - {target: budget_cost_source, source: budget_cost, rule: "numeric as delivered (reconciles with Bronze)"}
+    - {target: budget_cost_usd, source: budget_cost, rule: "x1000 when amount*1000 / cost-center-year median is within [0.5, 2]", dq: [B03]}
+    - {target: amount_scaled_x1000, source: derived, rule: "true when the x1000 fix applied", dq: [B03]}
+    - {target: cc_has_application, source: silver_cmdb_applications, rule: "cost center owns at least one application", dq: [B07]}
+    - {target: _row_hash, source: all data columns, rule: lineage key}
+  completeness:
+    - {rule: "cost center without a line for a month of the plan", gap_type: MISSING_MONTH, dq: [B05]}
+
+- entity: cmdb_assets
+  source: {system: Snowflake, object: ZONTIQUE_LEGACY.CMDB.ASSETS, format: table, load: Fabric Mirroring}
+  bronze: lh_bronze.CMDB.ASSETS (mirrored database shortcut)
+  silver: {table: "lh_silver.dbo.silver_cmdb_applications + lh_silver.dbo.silver_cmdb_scopes", notebook: nb_silver_cmdb, grain: "one application / one cloud scope"}
+  gold: [wh_gold.dbo.dim_application, wh_gold.dbo.dim_scope]
+  row_rules:
+    - {rule: "application name equal after removing case, spaces and punctuation", action: merge, reason: DUPLICATE, dq: [M01]}
+    - {rule: "scope name equal after lower-casing", action: merge, reason: DUPLICATE, dq: [M04]}
+  columns:
+    - {target: application_id, source: asset_id, table: silver_cmdb_applications, rule: "survivor = lowest asset_id"}
+    - {target: application_name, source: asset_name, table: silver_cmdb_applications, rule: copy}
+    - {target: application_code, source: application_code, table: silver_cmdb_applications, rule: upper-case}
+    - {target: department, source: department, table: silver_cmdb_applications, rule: "finance name by rules, else gated AI", dq: [M02]}
+    - {target: cost_center, source: cost_center, table: silver_cmdb_applications, rule: left-pad to 4 digits, dq: [M11]}
+    - {target: owner_email_hash, source: owner_email, table: silver_cmdb_applications, rule: "sha256(lower(trim)) - PII never leaves Bronze", dq: [M09]}
+    - {target: owner_email_valid, source: owner_email, table: silver_cmdb_applications, rule: email pattern, dq: [M09]}
+    - {target: created_date, source: created_date, table: silver_cmdb_applications, rule: "ISO / dd/MM / MM/dd -> date", dq: [M03]}
+    - {target: last_modified_utc, source: last_modified_utc, table: silver_cmdb_applications, rule: "ISO with Z or +00:00 -> timestamp", dq: [M12]}
+    - {target: scope_id, source: asset_id, table: silver_cmdb_scopes, rule: "survivor = lower-case name first"}
+    - {target: scope_name, source: asset_name, table: silver_cmdb_scopes, rule: lower(trim)}
+    - {target: application_code, source: "asset_name, asset_group_id", table: silver_cmdb_scopes, rule: "code in the scope name, else the group's application", dq: [M05, M06]}
+    - {target: mapping_source, source: derived, table: silver_cmdb_scopes, rule: "NAME (no group) | NAME (stale group) | NAME = GROUP | GROUP | UNRESOLVED", dq: [M05, M06]}
+    - {target: mapping_stale, source: mapping_last_verified, table: silver_cmdb_scopes, rule: "older than 18 months before 2026-10-31", dq: [M10]}
+    - {target: cmdb_status, source: status, table: silver_cmdb_scopes, rule: copy, dq: [M08]}
+    - {target: app_lifecycle, source: silver_cmdb_applications.lifecycle_status, table: silver_cmdb_scopes, rule: lookup, dq: [M07]}
+
+- entity: cmdb_asset_groups
+  source: {system: Snowflake, object: ZONTIQUE_LEGACY.CMDB.ASSET_GROUPS, format: table, load: Fabric Mirroring}
+  bronze: lh_bronze.CMDB.ASSET_GROUPS (mirrored database shortcut)
+  silver: {table: lh_silver.dbo.silver_cmdb_asset_groups, notebook: nb_silver_cmdb, grain: one group per application}
+  gold: []
+  row_rules:
+    - {rule: "second group for the same application (keep the one scopes use)", action: merge, reason: DUPLICATE, dq: [M13]}
+  columns:
+    - {target: asset_group_id, source: asset_group_id, rule: copy}
+    - {target: application_id, source: application_asset_id, rule: copy}
+
+- entity: vm_backup_jobs
+  source: {system: Azure Backup reports, object: "vm-backups/jobs/backup_jobs_YYYYMMDD.csv", format: "CSV, one file a day", load: OneLake shortcut}
+  bronze: lh_bronze.bkp.backup_jobs (nb_bronze_files)
+  silver: {table: lh_silver.dbo.silver_backup_jobs, notebook: nb_silver_backup, grain: one job, key: job_id}
+  gold: [wh_gold.dbo.fact_backup_job, wh_gold.dbo.fact_vm_backup_coverage]
+  row_rules:
+    - {rule: "job_id repeated in a later file", action: merge, reason: FILE_OVERLAP, dq: [D06]}
+    - {rule: "status Completed with size <= 0", action: quarantine, reason: COMPLETED_WITH_SIZE_LE_0, dq: [D05]}
+  columns:
+    - {target: job_id, source: job_id, rule: copy}
+    - {target: vm_name, source: vm_name, rule: "lower(trim), drop .zontique.local", dq: [D04]}
+    - {target: resource_group, source: vm_resource_id, rule: "resource group from the id, lower-case"}
+    - {target: application_code, source: silver_cmdb_scopes, rule: lookup by resource_group}
+    - {target: vm_in_cmdb, source: derived, rule: resource group known to the CMDB, dq: [D02]}
+    - {target: job_start, source: job_start_utc, rule: "ISO / dd.MM.yyyy HH:mm -> timestamp", dq: [D09]}
+    - {target: backup_size_gb, source: "backup_size_gb | BackupSizeGB", rule: "header alias (schema drift) + numeric", dq: [D07]}
+    - {target: status, source: status, rule: copy}
+  completeness:
+    - {rule: "daily file missing", gap_type: MISSING_DAILY_FILE, dq: [D08]}
+  gold_rules:
+    - {table: fact_vm_backup_coverage, column: is_unprotected_prod, rule: "prod VM with no successful job since 2026-10-25", dq: [D03]}
+
+- entity: vm_backup_storage
+  source: {system: Azure Backup reports, object: "vm-backups/storage/backup_storage_YYYYMM.csv", format: "CSV, one file a month", load: OneLake shortcut}
+  bronze: lh_bronze.bkp.backup_storage (nb_bronze_files)
+  silver: {table: lh_silver.dbo.silver_backup_storage, notebook: nb_silver_backup, grain: VM x month}
+  gold: [wh_gold.dbo.fact_backup_cost]
+  row_rules: []
+  columns:
+    - {target: month, source: month, rule: "yyyy-MM -> first of month"}
+    - {target: vm_name, source: vm_name, rule: "lower(trim), drop .zontique.local", dq: [D04]}
+    - {target: storage_cost_usd, source: storage_cost_usd, rule: numeric}
+    - {target: retained_storage_gb, source: retained_storage_gb, rule: numeric}
+    - {target: is_orphaned, source: derived, rule: "ProtectionStopped and no VM cost line since the month started", dq: [D01]}
+
+- entity: license_products
+  source: {system: Azure SQL, object: dbo.license_products, format: table, load: Fabric Mirroring}
+  bronze: lh_bronze.dbo.license_products (mirrored database shortcut)
+  silver: {table: lh_silver.dbo.silver_license_products, notebook: nb_silver_license, grain: product}
+  gold: [wh_gold.dbo.dim_product]
+  row_rules: []
+  columns:
+    - {target: product_id, source: product_id, rule: copy}
+    - {target: product_name, source: product_name, rule: copy}
+
+- entity: license_entitlements
+  source: {system: Azure SQL, object: dbo.license_entitlements, format: table, load: Fabric Mirroring}
+  bronze: lh_bronze.dbo.license_entitlements (mirrored database shortcut)
+  silver: {table: lh_silver.dbo.silver_license_entitlements, notebook: nb_silver_license, grain: entitlement}
+  gold: [wh_gold.dbo.fact_license_position]
+  row_rules: []
+  columns:
+    - {target: entitlement_id, source: entitlement_id, rule: integer}
+    - {target: quantity_cores, source: quantity, rule: integer}
+    - {target: unit_cost_usd, source: unit_cost_usd, rule: decimal}
+    - {target: is_expired, source: end_date, rule: "end_date before 2026-10-31", dq: [D08]}
+
+- entity: license_installations
+  source: {system: Azure SQL, object: dbo.installations, format: "table (discovery tool feed)", load: Fabric Mirroring}
+  bronze: lh_bronze.dbo.installations (mirrored database shortcut)
+  silver: {table: lh_silver.dbo.silver_license_installations, notebook: nb_silver_license, grain: installation}
+  gold: [wh_gold.dbo.fact_license_installation, wh_gold.dbo.fact_license_position]
+  row_rules:
+    - {rule: "same host, product, date, cores, model and environment", action: merge, reason: DUPLICATE, dq: [D04]}
+  columns:
+    - {target: installation_id, source: installation_id, rule: copy}
+    - {target: product_id, source: "product_id, raw_product_name", rule: "source id, else exact name, else gated ai.classify", dq: [D01]}
+    - {target: product_method, source: derived, rule: "SOURCE | RULE | AI | UNRESOLVED", dq: [D01]}
+    - {target: cores, source: core_count, rule: "numeric, empty -> VM size cores", dq: [D05]}
+    - {target: host_in_cloud, source: derived, rule: "host has VM cost lines in FOCUS", dq: [D02, D03]}
+    - {target: double_licensing, source: derived, rule: "BYOL Windows/SQL on a VM that also pays PAYG license charges", dq: [D06]}
+  gold_rules:
+    - {table: fact_license_position, column: core_shortfall, rule: "BYOL cores installed minus active entitled cores; > 0 is over-deployment", dq: [D07]}
+
+gold_columns:
+  fact_cost: [date_key, provider, sub_account_id, scope_key, application_code, cost_center, allocation_method, billed_cost, effective_cost, is_shadow_it, is_zombie_spend]
+  fact_budget: [month_start, cost_center_code, fiscal_year, budget_cost, amount_scaled_x1000, _row_hash]
+  fact_budget_vs_actual: [month_start, cost_center_code, budget_cost, actual_cost, variance]
+  fact_backup_cost: [month_start, vm_name, resource_group, application_code]
+  fact_backup_job: [job_id, date_key, vm_name, application_code, policy_name]
+  fact_license_position: [product_id, byol_cores_installed, cores_entitled_active, cores_expired, core_shortfall, annual_entitlement_cost]
+  dim_application: [application_code, application_id, application_name, department, cost_center_code]

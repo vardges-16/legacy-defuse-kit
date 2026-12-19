@@ -1,0 +1,3881 @@
+{
+ "snowflake-cost": {
+  "title": "Snowflake COST - FOCUS 1.2 billing exports",
+  "tables": {
+   "FOCUS_COST": {
+    "files": 69,
+    "header_variants": [],
+    "rows": 275649,
+    "columns": 59,
+    "duplicate_rows": 0,
+    "columns_profile": [
+     {
+      "column": "availabilityzone",
+      "type": "empty",
+      "nulls": 275649,
+      "null_pct": 100.0,
+      "distinct": 0,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": []
+     },
+     {
+      "column": "billedcost",
+      "type": "number",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 158360,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [],
+      "min": -1500.0,
+      "max": 2319.85152,
+      "sum": 2584712.12,
+      "negatives": 1,
+      "zeros": 19218
+     },
+     {
+      "column": "billingaccountid",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 2,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "ZQ-EA-8841023",
+        237824
+       ],
+       [
+        "01A7C3-5D2E9B-F40C18",
+        37825
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 13,
+      "max_len": 20
+     },
+     {
+      "column": "billingaccountname",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 2,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Zontique Enterprise Agreement",
+        237824
+       ],
+       [
+        "Zontique GCP Billing",
+        37825
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 20,
+      "max_len": 29
+     },
+     {
+      "column": "billingaccounttype",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 2,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Billing Profile",
+        237824
+       ],
+       [
+        "Billing Account",
+        37825
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 15,
+      "max_len": 15
+     },
+     {
+      "column": "billingcurrency",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 1,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "USD",
+        275649
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 3,
+      "max_len": 3
+     },
+     {
+      "column": "billingperiodend",
+      "type": "timestamp",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 35,
+      "nonconforming": 1668,
+      "examples_nonconforming": [
+       "11/01/2026 00:00"
+      ],
+      "top": [
+       [
+        "2026-09-01T00:00:00Z",
+        11265
+       ],
+       [
+        "2026-08-01T00:00:00Z",
+        11138
+       ],
+       [
+        "2026-04-01T00:00:00Z",
+        11111
+       ],
+       [
+        "2026-06-01T00:00:00Z",
+        11064
+       ],
+       [
+        "2026-07-01T00:00:00Z",
+        10786
+       ]
+      ],
+      "min": "2024-02-01 00:00:00",
+      "max": "2026-11-01 00:00:00"
+     },
+     {
+      "column": "billingperiodstart",
+      "type": "timestamp",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 35,
+      "nonconforming": 1668,
+      "examples_nonconforming": [
+       "10/01/2026 00:00"
+      ],
+      "top": [
+       [
+        "2026-08-01T00:00:00Z",
+        11265
+       ],
+       [
+        "2026-07-01T00:00:00Z",
+        11138
+       ],
+       [
+        "2026-03-01T00:00:00Z",
+        11111
+       ],
+       [
+        "2026-05-01T00:00:00Z",
+        11064
+       ],
+       [
+        "2026-06-01T00:00:00Z",
+        10786
+       ]
+      ],
+      "min": "2024-01-01 00:00:00",
+      "max": "2026-10-01 00:00:00"
+     },
+     {
+      "column": "capacityreservationid",
+      "type": "empty",
+      "nulls": 275649,
+      "null_pct": 100.0,
+      "distinct": 0,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": []
+     },
+     {
+      "column": "capacityreservationstatus",
+      "type": "empty",
+      "nulls": 275649,
+      "null_pct": 100.0,
+      "distinct": 0,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": []
+     },
+     {
+      "column": "chargecategory",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 3,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Usage",
+        275580
+       ],
+       [
+        "Purchase",
+        68
+       ],
+       [
+        "Credit",
+        1
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 5,
+      "max_len": 8
+     },
+     {
+      "column": "chargeclass",
+      "type": "empty",
+      "nulls": 275649,
+      "null_pct": 100.0,
+      "distinct": 0,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": []
+     },
+     {
+      "column": "chargedescription",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 27,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Storage usage",
+        63831
+       ],
+       [
+        "Windows Server license (pay-as-you-go)",
+        27393
+       ],
+       [
+        "D4s v5 Windows",
+        21723
+       ],
+       [
+        "E16ds v5 Windows",
+        18047
+       ],
+       [
+        "D8s v5 Windows",
+        15432
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 12,
+      "max_len": 49
+     },
+     {
+      "column": "chargefrequency",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 3,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Usage-Based",
+        275580
+       ],
+       [
+        "Recurring",
+        68
+       ],
+       [
+        "One-Time",
+        1
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 8,
+      "max_len": 11
+     },
+     {
+      "column": "chargeperiodend",
+      "type": "timestamp",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 1066,
+      "nonconforming": 1668,
+      "examples_nonconforming": [
+       "10/02/2026 00:00",
+       "10/03/2026 00:00",
+       "10/04/2026 00:00"
+      ],
+      "top": [],
+      "min": "2024-01-02 00:00:00",
+      "max": "2026-11-01 00:00:00"
+     },
+     {
+      "column": "chargeperiodstart",
+      "type": "timestamp",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 1066,
+      "nonconforming": 1668,
+      "examples_nonconforming": [
+       "10/01/2026 00:00",
+       "10/02/2026 00:00",
+       "10/03/2026 00:00"
+      ],
+      "top": [],
+      "min": "2024-01-01 00:00:00",
+      "max": "2026-10-31 00:00:00"
+     },
+     {
+      "column": "commitmentdiscountcategory",
+      "type": "text",
+      "nulls": 256363,
+      "null_pct": 93.0,
+      "distinct": 1,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Usage",
+        19286
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 5,
+      "max_len": 5
+     },
+     {
+      "column": "commitmentdiscountid",
+      "type": "text",
+      "nulls": 256363,
+      "null_pct": 93.0,
+      "distinct": 2,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "/providers/Microsoft.Capacity/reservatio",
+        9871
+       ],
+       [
+        "/providers/Microsoft.Capacity/reservatio",
+        9415
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 134,
+      "max_len": 134
+     },
+     {
+      "column": "commitmentdiscountname",
+      "type": "text",
+      "nulls": 256363,
+      "null_pct": 93.0,
+      "distinct": 2,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "RI-D8s-v5-3yr-eastus2",
+        9871
+       ],
+       [
+        "RI-D4s-v5-3yr-eastus2",
+        9415
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 21,
+      "max_len": 21
+     },
+     {
+      "column": "commitmentdiscountquantity",
+      "type": "number",
+      "nulls": 256431,
+      "null_pct": 93.03,
+      "distinct": 1,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "24",
+        19218
+       ]
+      ],
+      "min": 24.0,
+      "max": 24.0,
+      "sum": 461232.0,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "commitmentdiscountstatus",
+      "type": "text",
+      "nulls": 256431,
+      "null_pct": 93.03,
+      "distinct": 1,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Used",
+        19218
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 4,
+      "max_len": 4
+     },
+     {
+      "column": "commitmentdiscounttype",
+      "type": "text",
+      "nulls": 256363,
+      "null_pct": 93.0,
+      "distinct": 1,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Reservation",
+        19286
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 11,
+      "max_len": 11
+     },
+     {
+      "column": "commitmentdiscountunit",
+      "type": "text",
+      "nulls": 256431,
+      "null_pct": 93.03,
+      "distinct": 1,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Hours",
+        19218
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 5,
+      "max_len": 5
+     },
+     {
+      "column": "consumedquantity",
+      "type": "number",
+      "nulls": 69,
+      "null_pct": 0.03,
+      "distinct": 159130,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [],
+      "min": 0.024702,
+      "max": 1954.449812,
+      "sum": 28445998.79,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "consumedunit",
+      "type": "text",
+      "nulls": 69,
+      "null_pct": 0.03,
+      "distinct": 4,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Hours",
+        88515
+       ],
+       [
+        "Units",
+        80423
+       ],
+       [
+        "GB",
+        79249
+       ],
+       [
+        "Core Hours",
+        27393
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 2,
+      "max_len": 10
+     },
+     {
+      "column": "contractedcost",
+      "type": "number",
+      "nulls": 1,
+      "null_pct": 0.0,
+      "distinct": 158358,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [],
+      "min": 0.022232,
+      "max": 2319.85152,
+      "sum": 2706709.02,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "contractedunitprice",
+      "type": "number",
+      "nulls": 69,
+      "null_pct": 0.03,
+      "distinct": 14,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "0.9",
+        67681
+       ],
+       [
+        "0.01872",
+        63831
+       ],
+       [
+        "0.01035",
+        27393
+       ],
+       [
+        "0.1728",
+        21723
+       ],
+       [
+        "1.0368",
+        18047
+       ]
+      ],
+      "min": 0.01035,
+      "max": 1.0368,
+      "sum": 112560.1,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "effectivecost",
+      "type": "number",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 158331,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [],
+      "min": -1500.0,
+      "max": 281.643987,
+      "sum": 2584813.68,
+      "negatives": 1,
+      "zeros": 68
+     },
+     {
+      "column": "invoiceid",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 261777,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "E2025076E59",
+        5
+       ],
+       [
+        "E202510C549",
+        4
+       ],
+       [
+        "E202602088F",
+        4
+       ],
+       [
+        "E202608FCAC",
+        4
+       ],
+       [
+        "E2026012608",
+        4
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 11,
+      "max_len": 11
+     },
+     {
+      "column": "invoiceissuername",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 2,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Microsoft",
+        237824
+       ],
+       [
+        "Google Cloud",
+        37825
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 9,
+      "max_len": 12
+     },
+     {
+      "column": "listcost",
+      "type": "number",
+      "nulls": 1,
+      "null_pct": 0.0,
+      "distinct": 158458,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [],
+      "min": 0.024702,
+      "max": 2319.85152,
+      "sum": 2991816.66,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "listunitprice",
+      "type": "number",
+      "nulls": 69,
+      "null_pct": 0.03,
+      "distinct": 13,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "1.0",
+        80423
+       ],
+       [
+        "0.0208",
+        63831
+       ],
+       [
+        "0.0115",
+        27393
+       ],
+       [
+        "0.192",
+        21723
+       ],
+       [
+        "1.152",
+        18047
+       ]
+      ],
+      "min": 0.0115,
+      "max": 1.152,
+      "sum": 124230.09,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "pricingcategory",
+      "type": "text",
+      "nulls": 1,
+      "null_pct": 0.0,
+      "distinct": 2,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Standard",
+        256362
+       ],
+       [
+        "Committed",
+        19286
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 8,
+      "max_len": 9
+     },
+     {
+      "column": "pricingcurrency",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 1,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "USD",
+        275649
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 3,
+      "max_len": 3
+     },
+     {
+      "column": "pricingcurrencycontractedunitprice",
+      "type": "number",
+      "nulls": 69,
+      "null_pct": 0.03,
+      "distinct": 14,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "0.9",
+        67681
+       ],
+       [
+        "0.01872",
+        63831
+       ],
+       [
+        "0.01035",
+        27393
+       ],
+       [
+        "0.1728",
+        21723
+       ],
+       [
+        "1.0368",
+        18047
+       ]
+      ],
+      "min": 0.01035,
+      "max": 1.0368,
+      "sum": 112560.1,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "pricingcurrencyeffectivecost",
+      "type": "number",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 158331,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [],
+      "min": -1500.0,
+      "max": 281.643987,
+      "sum": 2584813.68,
+      "negatives": 1,
+      "zeros": 68
+     },
+     {
+      "column": "pricingcurrencylistunitprice",
+      "type": "number",
+      "nulls": 69,
+      "null_pct": 0.03,
+      "distinct": 13,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "1.0",
+        80423
+       ],
+       [
+        "0.0208",
+        63831
+       ],
+       [
+        "0.0115",
+        27393
+       ],
+       [
+        "0.192",
+        21723
+       ],
+       [
+        "1.152",
+        18047
+       ]
+      ],
+      "min": 0.0115,
+      "max": 1.152,
+      "sum": 124230.09,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "pricingquantity",
+      "type": "number",
+      "nulls": 1,
+      "null_pct": 0.0,
+      "distinct": 159131,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [],
+      "min": 0.024702,
+      "max": 1954.449812,
+      "sum": 28446066.79,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "pricingunit",
+      "type": "text",
+      "nulls": 1,
+      "null_pct": 0.0,
+      "distinct": 5,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "1 Hour",
+        88515
+       ],
+       [
+        "1 Unit",
+        80423
+       ],
+       [
+        "1 GB/Month",
+        79249
+       ],
+       [
+        "1 Core Hour",
+        27393
+       ],
+       [
+        "1 Month",
+        68
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 6,
+      "max_len": 11
+     },
+     {
+      "column": "providername",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 2,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Microsoft",
+        237824
+       ],
+       [
+        "Google Cloud",
+        37825
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 9,
+      "max_len": 12
+     },
+     {
+      "column": "publishername",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 2,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Microsoft",
+        237824
+       ],
+       [
+        "Google Cloud",
+        37825
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 9,
+      "max_len": 12
+     },
+     {
+      "column": "regionid",
+      "type": "text",
+      "nulls": 69,
+      "null_pct": 0.03,
+      "distinct": 10,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "westeurope",
+        61155
+       ],
+       [
+        "eastus2",
+        50717
+       ],
+       [
+        "northeurope",
+        44158
+       ],
+       [
+        "uksouth",
+        37782
+       ],
+       [
+        "southeastasia",
+        30567
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 7,
+      "max_len": 15
+     },
+     {
+      "column": "regionname",
+      "type": "text",
+      "nulls": 69,
+      "null_pct": 0.03,
+      "distinct": 10,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "West Europe",
+        61155
+       ],
+       [
+        "East US 2",
+        50717
+       ],
+       [
+        "North Europe",
+        44158
+       ],
+       [
+        "UK South",
+        37782
+       ],
+       [
+        "Southeast Asia",
+        30567
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 4,
+      "max_len": 17
+     },
+     {
+      "column": "resourceid",
+      "type": "text",
+      "nulls": 69,
+      "null_pct": 0.03,
+      "distinct": 335,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "/subscriptions/ae340454-cac5-468c-a8f4-9",
+        2072
+       ],
+       [
+        "/subscriptions/ae340454-cac5-468c-a8f4-9",
+        2072
+       ],
+       [
+        "/subscriptions/ae340454-cac5-468c-a8f4-9",
+        2072
+       ],
+       [
+        "/subscriptions/ae340454-cac5-468c-a8f4-9",
+        2072
+       ],
+       [
+        "/subscriptions/ae340454-cac5-468c-a8f4-9",
+        2072
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 76,
+      "max_len": 188
+     },
+     {
+      "column": "resourcename",
+      "type": "text",
+      "nulls": 69,
+      "null_pct": 0.03,
+      "distinct": 335,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "vm-edisc-data-prod-02",
+        2072
+       ],
+       [
+        "vm-csdesk-web-prod-01",
+        2072
+       ],
+       [
+        "vm-csdesk-data-prod-01",
+        2072
+       ],
+       [
+        "vm-wmsys-api-prod-02",
+        2072
+       ],
+       [
+        "vm-edplat-api-prod-01",
+        2072
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 13,
+      "max_len": 22
+     },
+     {
+      "column": "resourcetype",
+      "type": "text",
+      "nulls": 69,
+      "null_pct": 0.03,
+      "distinct": 16,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Microsoft.Compute/virtualMachines",
+        106243
+       ],
+       [
+        "Microsoft.Storage/storageAccounts",
+        63831
+       ],
+       [
+        "storage.googleapis.com/Bucket",
+        15418
+       ],
+       [
+        "Microsoft.Sql/servers/databases",
+        13855
+       ],
+       [
+        "Microsoft.Web/serverfarms",
+        11382
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 19,
+      "max_len": 40
+     },
+     {
+      "column": "servicecategory",
+      "type": "text",
+      "nulls": 4709,
+      "null_pct": 1.71,
+      "distinct": 8,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Compute",
+        142289
+       ],
+       [
+        "Storage",
+        78062
+       ],
+       [
+        "Databases",
+        14889
+       ],
+       [
+        "Networking",
+        14598
+       ],
+       [
+        "Security",
+        8962
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 7,
+      "max_len": 25
+     },
+     {
+      "column": "servicename",
+      "type": "text",
+      "nulls": 1,
+      "null_pct": 0.0,
+      "distinct": 21,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Virtual Machines",
+        78918
+       ],
+       [
+        "Storage",
+        63831
+       ],
+       [
+        "Virtual Machines Licenses",
+        27393
+       ],
+       [
+        "Cloud Storage",
+        14231
+       ],
+       [
+        "SQL Database",
+        13855
+       ]
+      ],
+      "case_variants": 1,
+      "min_len": 3,
+      "max_len": 25
+     },
+     {
+      "column": "servicesubcategory",
+      "type": "text",
+      "nulls": 1,
+      "null_pct": 0.0,
+      "distinct": 12,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Virtual Machines",
+        88583
+       ],
+       [
+        "Object Storage",
+        79249
+       ],
+       [
+        "Software Licenses",
+        27393
+       ],
+       [
+        "Serverless Compute",
+        16475
+       ],
+       [
+        "Relational Databases",
+        14889
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 13,
+      "max_len": 22
+     },
+     {
+      "column": "skuid",
+      "type": "text",
+      "nulls": 69,
+      "null_pct": 0.03,
+      "distinct": 372,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "A8BB8B0D/0016",
+        1036
+       ],
+       [
+        "1C35168F/0081",
+        1036
+       ],
+       [
+        "05DF4AF9/0033",
+        1036
+       ],
+       [
+        "7387DC64/0095",
+        1036
+       ],
+       [
+        "A25FAB68/0024",
+        1036
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 13,
+      "max_len": 17
+     },
+     {
+      "column": "skumeter",
+      "type": "text",
+      "nulls": 1,
+      "null_pct": 0.0,
+      "distinct": 24,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Storage Object Storage",
+        63831
+       ],
+       [
+        "Windows Server",
+        27393
+       ],
+       [
+        "D4s v5",
+        21757
+       ],
+       [
+        "E16ds v5",
+        18047
+       ],
+       [
+        "D8s v5",
+        15466
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 4,
+      "max_len": 38
+     },
+     {
+      "column": "skupricedetails",
+      "type": "json",
+      "nulls": 69,
+      "null_pct": 0.03,
+      "distinct": 5,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "{}",
+        159672
+       ],
+       [
+        "{\"CoreCount\":8}",
+        44325
+       ],
+       [
+        "{\"CoreCount\":4}",
+        30093
+       ],
+       [
+        "{\"CoreCount\":16}",
+        25798
+       ],
+       [
+        "{\"CoreCount\":2}",
+        15692
+       ]
+      ]
+     },
+     {
+      "column": "skupriceid",
+      "type": "text",
+      "nulls": 69,
+      "null_pct": 0.03,
+      "distinct": 275298,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "80B2B73A/0018/bca93f",
+        2
+       ],
+       [
+        "105FF52F/0042/009ad4",
+        2
+       ],
+       [
+        "12CB504E/0005/8686be",
+        2
+       ],
+       [
+        "650E6E92/0053/af9ffa",
+        2
+       ],
+       [
+        "05DF4AF9/0033/b03f2c",
+        2
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 20,
+      "max_len": 24
+     },
+     {
+      "column": "subaccountid",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 26,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "ae340454-cac5-468c-a8f4-9481a0a04dc4",
+        175987
+       ],
+       [
+        "62801c45-1043-4a10-98ae-43346c12ace8",
+        33214
+       ],
+       [
+        "8da0365b-f898-47b9-805c-acec877409a9",
+        20163
+       ],
+       [
+        "77d21e02-ff01-4f99-988c-24c961b1cd22",
+        8460
+       ],
+       [
+        "prj-itsmgt-n-data-2d81",
+        3102
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 19,
+      "max_len": 36
+     },
+     {
+      "column": "subaccountname",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 27,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "zontique-prod",
+        175987
+       ],
+       [
+        "zontique-nonprod",
+        30477
+       ],
+       [
+        "zontique-sandbox",
+        20163
+       ],
+       [
+        "zontique-shared",
+        8460
+       ],
+       [
+        "prj-itsmgt-n-data-2d81",
+        3102
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 13,
+      "max_len": 24
+     },
+     {
+      "column": "subaccounttype",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 2,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Subscription",
+        237824
+       ],
+       [
+        "Project",
+        37825
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 7,
+      "max_len": 12
+     },
+     {
+      "column": "tags",
+      "type": "json",
+      "nulls": 9723,
+      "null_pct": 3.53,
+      "distinct": 129,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": []
+     },
+     {
+      "column": "x_resourcegroupname",
+      "type": "text",
+      "nulls": 37894,
+      "null_pct": 13.75,
+      "distinct": 84,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "rg-edplat-api-prod-westeurope-001",
+        6216
+       ],
+       [
+        "rg-wmsys-api-prod-northeurope-001",
+        6216
+       ],
+       [
+        "rg-mfgexe-web-prod-westeurope-001",
+        6110
+       ],
+       [
+        "rg-ecomm-data-prod-westeurope-001",
+        5376
+       ],
+       [
+        "rg-edplat-data-prod-eastus2-001",
+        5180
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 28,
+      "max_len": 36
+     },
+     {
+      "column": "x_exportrunid",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 69,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "azure-202607-r1",
+        9459
+       ],
+       [
+        "azure-202603-r1",
+        9443
+       ],
+       [
+        "azure-202605-r1",
+        9407
+       ],
+       [
+        "azure-202608-r1",
+        9331
+       ],
+       [
+        "azure-202610-r1",
+        9262
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 13,
+      "max_len": 15
+     }
+    ]
+   }
+  }
+ },
+ "snowflake-cmdb": {
+  "title": "Snowflake CMDB - ServiceNow-style asset register",
+  "tables": {
+   "ASSETS": {
+    "files": 1,
+    "header_variants": [],
+    "rows": 123,
+    "columns": 20,
+    "duplicate_rows": 0,
+    "columns_profile": [
+     {
+      "column": "asset_id",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 123,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "APP-001",
+        1
+       ],
+       [
+        "APP-002",
+        1
+       ],
+       [
+        "APP-003",
+        1
+       ],
+       [
+        "APP-004",
+        1
+       ],
+       [
+        "APP-005",
+        1
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 7,
+      "max_len": 8
+     },
+     {
+      "column": "asset_name",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 123,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Manufacturing Execution",
+        1
+       ],
+       [
+        "Plant Maintenance",
+        1
+       ],
+       [
+        "Quality Management",
+        1
+       ],
+       [
+        "Demand Planning",
+        1
+       ],
+       [
+        "Warehouse Management",
+        1
+       ]
+      ],
+      "case_variants": 4,
+      "min_len": 7,
+      "max_len": 36
+     },
+     {
+      "column": "asset_type",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 3,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "AzureResourceGroup",
+        82
+       ],
+       [
+        "BusinessApplication",
+        21
+       ],
+       [
+        "GcpProject",
+        20
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 10,
+      "max_len": 19
+     },
+     {
+      "column": "asset_group_id",
+      "type": "text",
+      "nulls": 4,
+      "null_pct": 3.25,
+      "distinct": 20,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "GRP-008",
+        9
+       ],
+       [
+        "GRP-001",
+        8
+       ],
+       [
+        "GRP-014",
+        8
+       ],
+       [
+        "GRP-004",
+        7
+       ],
+       [
+        "GRP-016",
+        7
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 7,
+      "max_len": 7
+     },
+     {
+      "column": "status",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 4,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Active",
+        115
+       ],
+       [
+        "Deleted",
+        4
+       ],
+       [
+        "Retired",
+        2
+       ],
+       [
+        "Deprecated",
+        2
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 6,
+      "max_len": 10
+     },
+     {
+      "column": "created_date",
+      "type": "date",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 112,
+      "nonconforming": 6,
+      "examples_nonconforming": [
+       "10/31/2024",
+       "N/A",
+       "25/07/2024"
+      ],
+      "top": [],
+      "min": "2023-01-05",
+      "max": "2026-02-23"
+     },
+     {
+      "column": "last_modified_utc",
+      "type": "timestamp",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 123,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [],
+      "min": "2025-06-02 23:50:41",
+      "max": "2026-10-27 00:57:57"
+     },
+     {
+      "column": "cloud_provider",
+      "type": "text",
+      "nulls": 21,
+      "null_pct": 17.07,
+      "distinct": 2,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Azure",
+        82
+       ],
+       [
+        "GCP",
+        20
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 3,
+      "max_len": 5
+     },
+     {
+      "column": "cloud_account_id",
+      "type": "text",
+      "nulls": 41,
+      "null_pct": 33.33,
+      "distinct": 4,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "ae340454-cac5-468c-a8f4-9481a0a04dc4",
+        52
+       ],
+       [
+        "62801c45-1043-4a10-98ae-43346c12ace8",
+        17
+       ],
+       [
+        "8da0365b-f898-47b9-805c-acec877409a9",
+        10
+       ],
+       [
+        "77d21e02-ff01-4f99-988c-24c961b1cd22",
+        3
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 36,
+      "max_len": 36
+     },
+     {
+      "column": "cloud_account_name",
+      "type": "text",
+      "nulls": 41,
+      "null_pct": 33.33,
+      "distinct": 4,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "zontique-prod",
+        52
+       ],
+       [
+        "zontique-nonprod",
+        17
+       ],
+       [
+        "zontique-sandbox",
+        10
+       ],
+       [
+        "zontique-shared",
+        3
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 13,
+      "max_len": 16
+     },
+     {
+      "column": "cloud_native_id",
+      "type": "text",
+      "nulls": 21,
+      "null_pct": 17.07,
+      "distinct": 99,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "/subscriptions/ae340454-cac5-468c-a8f4-9",
+        2
+       ],
+       [
+        "/subscriptions/ae340454-cac5-468c-a8f4-9",
+        2
+       ],
+       [
+        "/subscriptions/62801c45-1043-4a10-98ae-4",
+        2
+       ],
+       [
+        "/subscriptions/ae340454-cac5-468c-a8f4-9",
+        1
+       ],
+       [
+        "projects/prj-ecomm-d-web-2684",
+        1
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 28,
+      "max_len": 103
+     },
+     {
+      "column": "environment",
+      "type": "text",
+      "nulls": 21,
+      "null_pct": 17.07,
+      "distinct": 4,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "prod",
+        60
+       ],
+       [
+        "test",
+        24
+       ],
+       [
+        "dev",
+        15
+       ],
+       [
+        "shared",
+        3
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 3,
+      "max_len": 6
+     },
+     {
+      "column": "application_code",
+      "type": "text",
+      "nulls": 102,
+      "null_pct": 82.93,
+      "distinct": 20,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "ITSMGT",
+        2
+       ],
+       [
+        "MFGEXE",
+        1
+       ],
+       [
+        "QMSYS",
+        1
+       ],
+       [
+        "PLMNT",
+        1
+       ],
+       [
+        "DMDPLN",
+        1
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 4,
+      "max_len": 6
+     },
+     {
+      "column": "department",
+      "type": "text",
+      "nulls": 102,
+      "null_pct": 82.93,
+      "distinct": 15,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Plant Operations",
+        2
+       ],
+       [
+        "Supply Chain",
+        2
+       ],
+       [
+        "Sales",
+        2
+       ],
+       [
+        "Finance",
+        2
+       ],
+       [
+        "Legal & Compliance",
+        2
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 4,
+      "max_len": 20
+     },
+     {
+      "column": "cost_center",
+      "type": "number",
+      "nulls": 102,
+      "null_pct": 82.93,
+      "distinct": 16,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "2110",
+        2
+       ],
+       [
+        "3590",
+        2
+       ],
+       [
+        "3110",
+        2
+       ],
+       [
+        "2310",
+        2
+       ],
+       [
+        "3510",
+        2
+       ]
+      ],
+      "min": 410.0,
+      "max": 3590.0,
+      "sum": 47550.0,
+      "negatives": 0,
+      "zeros": 0,
+      "code_lengths": [
+       3,
+       4
+      ]
+     },
+     {
+      "column": "owner_name",
+      "type": "text",
+      "nulls": 102,
+      "null_pct": 82.93,
+      "distinct": 20,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [],
+      "pii": true
+     },
+     {
+      "column": "owner_email",
+      "type": "text",
+      "nulls": 103,
+      "null_pct": 83.74,
+      "distinct": 19,
+      "nonconforming": 1,
+      "examples_nonconforming": [],
+      "top": [],
+      "pii": true
+     },
+     {
+      "column": "criticality",
+      "type": "text",
+      "nulls": 102,
+      "null_pct": 82.93,
+      "distinct": 4,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Business Operational",
+        8
+       ],
+       [
+        "Business Critical",
+        6
+       ],
+       [
+        "Administrative",
+        4
+       ],
+       [
+        "Mission Critical",
+        3
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 14,
+      "max_len": 20
+     },
+     {
+      "column": "deleted_date",
+      "type": "date",
+      "nulls": 119,
+      "null_pct": 96.75,
+      "distinct": 4,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "2026-05-23",
+        1
+       ],
+       [
+        "2026-05-22",
+        1
+       ],
+       [
+        "2026-05-18",
+        1
+       ],
+       [
+        "2026-05-11",
+        1
+       ]
+      ],
+      "min": "2026-05-11",
+      "max": "2026-05-23"
+     },
+     {
+      "column": "mapping_last_verified",
+      "type": "date",
+      "nulls": 21,
+      "null_pct": 17.07,
+      "distinct": 92,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [],
+      "min": "2023-03-21",
+      "max": "2026-10-10"
+     }
+    ],
+    "duplicate_asset_id": 0
+   },
+   "ASSET_GROUPS": {
+    "files": 1,
+    "header_variants": [],
+    "rows": 21,
+    "columns": 5,
+    "duplicate_rows": 0,
+    "columns_profile": [
+     {
+      "column": "asset_group_id",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 21,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "GRP-001",
+        1
+       ],
+       [
+        "GRP-002",
+        1
+       ],
+       [
+        "GRP-003",
+        1
+       ],
+       [
+        "GRP-004",
+        1
+       ],
+       [
+        "GRP-005",
+        1
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 7,
+      "max_len": 7
+     },
+     {
+      "column": "asset_group_name",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 21,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Manufacturing Execution",
+        1
+       ],
+       [
+        "Plant Maintenance",
+        1
+       ],
+       [
+        "Quality Management",
+        1
+       ],
+       [
+        "Demand Planning",
+        1
+       ],
+       [
+        "Warehouse Management",
+        1
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 7,
+      "max_len": 25
+     },
+     {
+      "column": "application_asset_id",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 20,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "APP-015",
+        2
+       ],
+       [
+        "APP-001",
+        1
+       ],
+       [
+        "APP-003",
+        1
+       ],
+       [
+        "APP-002",
+        1
+       ],
+       [
+        "APP-004",
+        1
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 7,
+      "max_len": 7
+     },
+     {
+      "column": "last_modified_utc",
+      "type": "timestamp",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 21,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "2025-01-22T00:24:30Z",
+        1
+       ],
+       [
+        "2023-04-17T03:45:31Z",
+        1
+       ],
+       [
+        "2024-03-20T10:00:30Z",
+        1
+       ],
+       [
+        "2023-10-24T19:57:35Z",
+        1
+       ],
+       [
+        "2026-04-21T01:55:13Z",
+        1
+       ]
+      ],
+      "min": "2023-02-05 01:47:10",
+      "max": "2026-06-14 19:25:43"
+     },
+     {
+      "column": "group_type",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 1,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Application",
+        21
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 11,
+      "max_len": 11
+     }
+    ],
+    "duplicate_asset_group_id": 0,
+    "duplicate_application_asset_id": 1
+   }
+  }
+ },
+ "snowflake-fin": {
+  "title": "Snowflake FIN - budget plan",
+  "tables": {
+   "BUDGET": {
+    "files": 1,
+    "header_variants": [],
+    "rows": 577,
+    "columns": 17,
+    "duplicate_rows": 3,
+    "columns_profile": [
+     {
+      "column": "enterprise_code",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 1,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "ZONTIQUE",
+        577
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 8,
+      "max_len": 8
+     },
+     {
+      "column": "enterprise_name",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 1,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Zontique Inc.",
+        577
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 13,
+      "max_len": 13
+     },
+     {
+      "column": "business_unit_code",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 3,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "CORP",
+        290
+       ],
+       [
+        "MFG",
+        181
+       ],
+       [
+        "COM",
+        106
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 3,
+      "max_len": 4
+     },
+     {
+      "column": "business_unit_name",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 3,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Corporate Services",
+        290
+       ],
+       [
+        "Manufacturing",
+        181
+       ],
+       [
+        "Commercial",
+        106
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 10,
+      "max_len": 18
+     },
+     {
+      "column": "business_code",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 6,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "CORP-TECH",
+        145
+       ],
+       [
+        "CORP-FUN",
+        145
+       ],
+       [
+        "MFG-IC",
+        109
+       ],
+       [
+        "MFG-SCL",
+        72
+       ],
+       [
+        "COM-SAL",
+        70
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 6,
+      "max_len": 9
+     },
+     {
+      "column": "business_name",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 6,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Technology",
+        145
+       ],
+       [
+        "Corporate Functions",
+        145
+       ],
+       [
+        "Industrial Components",
+        109
+       ],
+       [
+        "Supply Chain & Logistics",
+        72
+       ],
+       [
+        "Sales & Service",
+        70
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 10,
+      "max_len": 24
+     },
+     {
+      "column": "department_code",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 14,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "DEP-PLANT",
+        73
+       ],
+       [
+        "DEP-ITOPS",
+        72
+       ],
+       [
+        "DEP-DATA",
+        37
+       ],
+       [
+        "DEP-HR",
+        37
+       ],
+       [
+        "DEP-LEGAL",
+        36
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 6,
+      "max_len": 9
+     },
+     {
+      "column": "department_name",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 20,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Plant Operations",
+        73
+       ],
+       [
+        "IT Operations",
+        72
+       ],
+       [
+        "Human Resources",
+        37
+       ],
+       [
+        "Supply Chain",
+        36
+       ],
+       [
+        "Quality Control",
+        36
+       ]
+      ],
+      "case_variants": 5,
+      "min_len": 5,
+      "max_len": 20
+     },
+     {
+      "column": "cost_center_code",
+      "type": "number",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 16,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "420",
+        37
+       ],
+       [
+        "3170",
+        37
+       ],
+       [
+        "3550",
+        37
+       ],
+       [
+        "0610",
+        36
+       ],
+       [
+        "2310",
+        36
+       ]
+      ],
+      "min": 410.0,
+      "max": 3600.0,
+      "sum": 1295600.0,
+      "negatives": 0,
+      "zeros": 0,
+      "code_lengths": [
+       3,
+       4
+      ]
+     },
+     {
+      "column": "cost_center_name",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 16,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Plant Operations - Lakeside",
+        37
+       ],
+       [
+        "Data & Analytics",
+        37
+       ],
+       [
+        "Human Resources",
+        37
+       ],
+       [
+        "Supply Chain Planning",
+        36
+       ],
+       [
+        "Marketing",
+        36
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 5,
+      "max_len": 33
+     },
+     {
+      "column": "budget_owner_id",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 16,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "EMP-1002",
+        37
+       ],
+       [
+        "EMP-3004",
+        37
+       ],
+       [
+        "EMP-3006",
+        37
+       ],
+       [
+        "EMP-1004",
+        36
+       ],
+       [
+        "EMP-2003",
+        36
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 8,
+      "max_len": 8
+     },
+     {
+      "column": "fiscal_year",
+      "type": "number",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 3,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "2025",
+        193
+       ],
+       [
+        "2024",
+        193
+       ],
+       [
+        "2026",
+        191
+       ]
+      ],
+      "min": 2024.0,
+      "max": 2026.0,
+      "sum": 1168423.0,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "monthstart",
+      "type": "number",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 1,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "1",
+        577
+       ]
+      ],
+      "min": 1.0,
+      "max": 1.0,
+      "sum": 577.0,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "monthend",
+      "type": "number",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 1,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "12",
+        577
+       ]
+      ],
+      "min": 12.0,
+      "max": 12.0,
+      "sum": 6924.0,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "budget_month",
+      "type": "date",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 40,
+      "nonconforming": 4,
+      "examples_nonconforming": [
+       "04/01/2026",
+       "07/01/2026",
+       "05/01/2025"
+      ],
+      "top": [
+       [
+        "2026-05-01",
+        17
+       ],
+       [
+        "2024-01-01",
+        17
+       ],
+       [
+        "2025-07-01",
+        17
+       ],
+       [
+        "2025-06-01",
+        16
+       ],
+       [
+        "2025-04-01",
+        16
+       ]
+      ],
+      "min": "2024-01-01",
+      "max": "2026-12-01"
+     },
+     {
+      "column": "budget_cost",
+      "type": "number",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 45,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "4000.00",
+        48
+       ],
+       [
+        "3600.00",
+        42
+       ],
+       [
+        "3500.00",
+        41
+       ],
+       [
+        "1030.00",
+        30
+       ],
+       [
+        "1000.00",
+        30
+       ]
+      ],
+      "min": -7000.0,
+      "max": 18540.0,
+      "sum": 2657478.65,
+      "negatives": 1,
+      "zeros": 0
+     },
+     {
+      "column": "currency",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 1,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "USD",
+        577
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 3,
+      "max_len": 3
+     }
+    ]
+   }
+  }
+ },
+ "azure-sql-license": {
+  "title": "Azure SQL - license inventory",
+  "tables": {
+   "license_products": {
+    "files": 1,
+    "header_variants": [],
+    "rows": 8,
+    "columns": 5,
+    "duplicate_rows": 0,
+    "columns_profile": [
+     {
+      "column": "product_id",
+      "type": "number",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 8,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "1",
+        1
+       ],
+       [
+        "2",
+        1
+       ],
+       [
+        "3",
+        1
+       ],
+       [
+        "4",
+        1
+       ],
+       [
+        "5",
+        1
+       ]
+      ],
+      "min": 1.0,
+      "max": 8.0,
+      "sum": 36.0,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "product_name",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 8,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Windows Server 2019 Standard",
+        1
+       ],
+       [
+        "Windows Server 2019 Datacenter",
+        1
+       ],
+       [
+        "Windows Server 2022 Standard",
+        1
+       ],
+       [
+        "Windows Server 2022 Datacenter",
+        1
+       ],
+       [
+        "SQL Server 2019 Standard",
+        1
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 24,
+      "max_len": 30
+     },
+     {
+      "column": "product_family",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 2,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Windows Server",
+        4
+       ],
+       [
+        "SQL Server",
+        4
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 10,
+      "max_len": 14
+     },
+     {
+      "column": "edition",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 3,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Standard",
+        4
+       ],
+       [
+        "Datacenter",
+        2
+       ],
+       [
+        "Enterprise",
+        2
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 8,
+      "max_len": 10
+     },
+     {
+      "column": "license_metric",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 1,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Per Core",
+        8
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 8,
+      "max_len": 8
+     }
+    ],
+    "duplicate_product_id": 0
+   },
+   "license_entitlements": {
+    "files": 1,
+    "header_variants": [],
+    "rows": 13,
+    "columns": 8,
+    "duplicate_rows": 0,
+    "columns_profile": [
+     {
+      "column": "entitlement_id",
+      "type": "number",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 13,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "5001",
+        1
+       ],
+       [
+        "5002",
+        1
+       ],
+       [
+        "5003",
+        1
+       ],
+       [
+        "5004",
+        1
+       ],
+       [
+        "5005",
+        1
+       ]
+      ],
+      "min": 5001.0,
+      "max": 5013.0,
+      "sum": 65091.0,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "product_id",
+      "type": "number",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 7,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "1",
+        2
+       ],
+       [
+        "2",
+        2
+       ],
+       [
+        "3",
+        2
+       ],
+       [
+        "4",
+        2
+       ],
+       [
+        "5",
+        2
+       ]
+      ],
+      "min": 1.0,
+      "max": 8.0,
+      "sum": 52.0,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "agreement_number",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 13,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "EA-7355453",
+        1
+       ],
+       [
+        "EA-5306413",
+        1
+       ],
+       [
+        "EA-1028548",
+        1
+       ],
+       [
+        "EA-1356319",
+        1
+       ],
+       [
+        "EA-6309305",
+        1
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 10,
+      "max_len": 10
+     },
+     {
+      "column": "quantity",
+      "type": "number",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 6,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "62",
+        3
+       ],
+       [
+        "81",
+        2
+       ],
+       [
+        "41",
+        2
+       ],
+       [
+        "74",
+        2
+       ],
+       [
+        "121",
+        2
+       ]
+      ],
+      "min": 41.0,
+      "max": 121.0,
+      "sum": 908.0,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "start_date",
+      "type": "date",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 1,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "2024-07-01",
+        13
+       ]
+      ],
+      "min": "2024-07-01",
+      "max": "2024-07-01"
+     },
+     {
+      "column": "end_date",
+      "type": "date",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 2,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "2027-06-30",
+        11
+       ],
+       [
+        "2026-06-30",
+        2
+       ]
+      ],
+      "min": "2026-06-30",
+      "max": "2027-06-30"
+     },
+     {
+      "column": "unit_cost_usd",
+      "type": "number",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 7,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "120",
+        2
+       ],
+       [
+        "680",
+        2
+       ],
+       [
+        "130",
+        2
+       ],
+       [
+        "720",
+        2
+       ],
+       [
+        "1900",
+        2
+       ]
+      ],
+      "min": 120.0,
+      "max": 7400.0,
+      "sum": 18500.0,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "license_model",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 1,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "BYOL",
+        13
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 4,
+      "max_len": 4
+     }
+    ],
+    "duplicate_entitlement_id": 0
+   },
+   "installations": {
+    "files": 1,
+    "header_variants": [],
+    "rows": 177,
+    "columns": 9,
+    "duplicate_rows": 0,
+    "columns_profile": [
+     {
+      "column": "installation_id",
+      "type": "number",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 177,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [],
+      "min": 100001.0,
+      "max": 100177.0,
+      "sum": 17715753.0,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "host_name",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 111,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "vm-edplat-api-prod-01",
+        3
+       ],
+       [
+        "vm-edplat-app-test-01",
+        3
+       ],
+       [
+        "vm-edisc-data-dev-01",
+        3
+       ],
+       [
+        "vm-gledg-data-prod-01",
+        3
+       ],
+       [
+        "vm-dmdpln-app-prod-01",
+        3
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 9,
+      "max_len": 22
+     },
+     {
+      "column": "raw_product_name",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 21,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Windows Server 2022 Standard",
+        38
+       ],
+       [
+        "Windows Server 2022 Datacenter",
+        29
+       ],
+       [
+        "Windows Server 2019 Standard",
+        23
+       ],
+       [
+        "SQL Server 2022 Standard",
+        16
+       ],
+       [
+        "SQL Server 2019 Standard",
+        10
+       ]
+      ],
+      "case_variants": 1,
+      "min_len": 10,
+      "max_len": 46
+     },
+     {
+      "column": "product_id",
+      "type": "number",
+      "nulls": 52,
+      "null_pct": 29.38,
+      "distinct": 7,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "3",
+        38
+       ],
+       [
+        "4",
+        29
+       ],
+       [
+        "1",
+        23
+       ],
+       [
+        "7",
+        16
+       ],
+       [
+        "5",
+        10
+       ]
+      ],
+      "min": 1.0,
+      "max": 8.0,
+      "sum": 445.0,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "core_count",
+      "type": "number",
+      "nulls": 5,
+      "null_pct": 2.82,
+      "distinct": 4,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "8",
+        58
+       ],
+       [
+        "4",
+        50
+       ],
+       [
+        "16",
+        37
+       ],
+       [
+        "2",
+        27
+       ]
+      ],
+      "min": 2.0,
+      "max": 16.0,
+      "sum": 1310.0,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "license_model",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 2,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "BYOL",
+        135
+       ],
+       [
+        "PAYG",
+        42
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 4,
+      "max_len": 4
+     },
+     {
+      "column": "environment",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 4,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "prod",
+        127
+       ],
+       [
+        "test",
+        25
+       ],
+       [
+        "dev",
+        17
+       ],
+       [
+        "shared",
+        8
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 3,
+      "max_len": 6
+     },
+     {
+      "column": "install_date",
+      "type": "date",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 158,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [],
+      "min": "2021-03-15",
+      "max": "2026-05-26"
+     },
+     {
+      "column": "last_seen_date",
+      "type": "date",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 6,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "2026-10-27",
+        34
+       ],
+       [
+        "2026-10-28",
+        34
+       ],
+       [
+        "2026-10-29",
+        32
+       ],
+       [
+        "2026-10-30",
+        30
+       ],
+       [
+        "2026-10-26",
+        27
+       ]
+      ],
+      "min": "2026-10-26",
+      "max": "2026-10-31"
+     }
+    ],
+    "duplicate_installation_id": 0
+   }
+  }
+ },
+ "vm-backups": {
+  "title": "Azure Backup report files (OneLake shortcut)",
+  "tables": {
+   "backup_jobs": {
+    "files": 120,
+    "header_variants": [
+     "JOB_ID, VM_NAME, VM_RESOURCE_ID, VAULT_NAME, POLICY_NAME, JOB_START_UTC, JOB_END_UTC, STATUS, BACKUP_SIZE_GB, ERROR_CODE",
+     "JOB_ID, VM_NAME, VM_RESOURCE_ID, VAULT_NAME, POLICY_NAME, JOB_START_UTC, JOB_END_UTC, STATUS, BackupSizeGB, ERROR_CODE, SOURCE_REGION"
+    ],
+    "rows": 11098,
+    "columns": 12,
+    "duplicate_rows": 1358,
+    "columns_profile": [
+     {
+      "column": "job_id",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 9567,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "4245fb71-1be0-ad52-c2cf-94a61892023a",
+        2
+       ],
+       [
+        "0052e3f8-65ff-f048-6dbf-5694cfe11ed7",
+        2
+       ],
+       [
+        "370b41f9-871b-afb6-387e-a6bb78b45719",
+        2
+       ],
+       [
+        "85074360-c43e-31a0-de45-d7dc3abe9da0",
+        2
+       ],
+       [
+        "1e2e7795-8114-0589-5aca-52e74e2cfc29",
+        2
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 36,
+      "max_len": 36
+     },
+     {
+      "column": "vm_name",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 103,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "vm-slscrm-mon-prod-01",
+        148
+       ],
+       [
+        "vm-edplat-api-prod-02",
+        148
+       ],
+       [
+        "vm-mfgexe-app-prod-02",
+        147
+       ],
+       [
+        "vm-gledg-data-prod-01",
+        147
+       ],
+       [
+        "vm-supprt-api-prod-02",
+        146
+       ]
+      ],
+      "case_variants": 8,
+      "min_len": 19,
+      "max_len": 37
+     },
+     {
+      "column": "vm_resource_id",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 90,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "/subscriptions/ae340454-cac5-468c-a8f4-9",
+        148
+       ],
+       [
+        "/subscriptions/ae340454-cac5-468c-a8f4-9",
+        148
+       ],
+       [
+        "/subscriptions/ae340454-cac5-468c-a8f4-9",
+        147
+       ],
+       [
+        "/subscriptions/ae340454-cac5-468c-a8f4-9",
+        147
+       ],
+       [
+        "/subscriptions/ae340454-cac5-468c-a8f4-9",
+        146
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 161,
+      "max_len": 169
+     },
+     {
+      "column": "vault_name",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 11,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "rsv-prod-westeurope",
+        3448
+       ],
+       [
+        "rsv-prod-eastus2",
+        2451
+       ],
+       [
+        "rsv-prod-northeurope",
+        2203
+       ],
+       [
+        "rsv-prod-southeastasia",
+        1396
+       ],
+       [
+        "rsv-prod-uksouth",
+        1126
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 16,
+      "max_len": 25
+     },
+     {
+      "column": "policy_name",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 2,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Daily-30d",
+        10908
+       ],
+       [
+        "Weekly-12w",
+        190
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 9,
+      "max_len": 10
+     },
+     {
+      "column": "job_start_utc",
+      "type": "timestamp",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 8624,
+      "nonconforming": 175,
+      "examples_nonconforming": [
+       "12.09.2026 00:27",
+       "12.09.2026 01:36",
+       "12.09.2026 22:03"
+      ],
+      "top": [],
+      "min": "2026-07-01 00:12:00",
+      "max": "2026-10-31 23:54:00"
+     },
+     {
+      "column": "job_end_utc",
+      "type": "timestamp",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 8734,
+      "nonconforming": 175,
+      "examples_nonconforming": [
+       "12.09.2026 01:32",
+       "12.09.2026 01:42",
+       "12.09.2026 22:43"
+      ],
+      "top": [],
+      "min": "2026-07-01 00:36:00",
+      "max": "2026-11-01 01:35:00"
+     },
+     {
+      "column": "status",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 3,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Completed",
+        10523
+       ],
+       [
+        "CompletedWithWarnings",
+        322
+       ],
+       [
+        "Failed",
+        253
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 6,
+      "max_len": 21
+     },
+     {
+      "column": "backup_size_gb",
+      "type": "number",
+      "nulls": 4139,
+      "null_pct": 37.3,
+      "distinct": 4392,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [],
+      "min": -49.52,
+      "max": 158.19,
+      "sum": 288322.54,
+      "negatives": 21,
+      "zeros": 11
+     },
+     {
+      "column": "error_code",
+      "type": "text",
+      "nulls": 10845,
+      "null_pct": 97.72,
+      "distinct": 3,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "UserErrorVmNotRunning",
+        87
+       ],
+       [
+        "ExtensionSnapshotFailed",
+        83
+       ],
+       [
+        "BackUpOperationFailed",
+        83
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 21,
+      "max_len": 23
+     },
+     {
+      "column": "backupsizegb",
+      "type": "number",
+      "nulls": 7212,
+      "null_pct": 64.98,
+      "distinct": 2793,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [],
+      "min": -48.67,
+      "max": 155.62,
+      "sum": 157525.84,
+      "negatives": 13,
+      "zeros": 16
+     },
+     {
+      "column": "source_region",
+      "type": "text",
+      "nulls": 7097,
+      "null_pct": 63.95,
+      "distinct": 6,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "westeurope",
+        1242
+       ],
+       [
+        "eastus2",
+        888
+       ],
+       [
+        "northeurope",
+        796
+       ],
+       [
+        "southeastasia",
+        530
+       ],
+       [
+        "uksouth",
+        430
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 7,
+      "max_len": 13
+     }
+    ],
+    "duplicate_job_id": 1531
+   },
+   "backup_storage": {
+    "files": 34,
+    "header_variants": [],
+    "rows": 2395,
+    "columns": 7,
+    "duplicate_rows": 0,
+    "columns_profile": [
+     {
+      "column": "month",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 34,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "2026-04",
+        90
+       ],
+       [
+        "2026-03",
+        90
+       ],
+       [
+        "2026-02",
+        90
+       ],
+       [
+        "2026-08",
+        90
+       ],
+       [
+        "2026-05",
+        90
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 7,
+      "max_len": 7
+     },
+     {
+      "column": "vm_name",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 103,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "vm-mfgexe-web-prod-01",
+        34
+       ],
+       [
+        "vm-mfgexe-web-prod-02",
+        34
+       ],
+       [
+        "vm-dmdpln-app-prod-01",
+        34
+       ],
+       [
+        "vm-dmdpln-app-prod-02",
+        34
+       ],
+       [
+        "vm-wmsys-api-prod-02",
+        34
+       ]
+      ],
+      "case_variants": 8,
+      "min_len": 19,
+      "max_len": 37
+     },
+     {
+      "column": "vm_resource_id",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 90,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "/subscriptions/ae340454-cac5-468c-a8f4-9",
+        34
+       ],
+       [
+        "/subscriptions/ae340454-cac5-468c-a8f4-9",
+        34
+       ],
+       [
+        "/subscriptions/ae340454-cac5-468c-a8f4-9",
+        34
+       ],
+       [
+        "/subscriptions/ae340454-cac5-468c-a8f4-9",
+        34
+       ],
+       [
+        "/subscriptions/ae340454-cac5-468c-a8f4-9",
+        34
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 161,
+      "max_len": 169
+     },
+     {
+      "column": "vault_name",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 11,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "rsv-prod-westeurope",
+        711
+       ],
+       [
+        "rsv-prod-eastus2",
+        510
+       ],
+       [
+        "rsv-prod-northeurope",
+        462
+       ],
+       [
+        "rsv-prod-uksouth",
+        228
+       ],
+       [
+        "rsv-prod-southeastasia",
+        202
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 16,
+      "max_len": 25
+     },
+     {
+      "column": "protection_state",
+      "type": "text",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 2,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [
+       [
+        "Protected",
+        2389
+       ],
+       [
+        "ProtectionStopped",
+        6
+       ]
+      ],
+      "case_variants": 0,
+      "min_len": 9,
+      "max_len": 17
+     },
+     {
+      "column": "retained_storage_gb",
+      "type": "number",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 1129,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [],
+      "min": 10.0,
+      "max": 1981.0,
+      "sum": 1535205.0,
+      "negatives": 0,
+      "zeros": 0
+     },
+     {
+      "column": "storage_cost_usd",
+      "type": "number",
+      "nulls": 0,
+      "null_pct": 0.0,
+      "distinct": 1129,
+      "nonconforming": 0,
+      "examples_nonconforming": [],
+      "top": [],
+      "min": 0.5,
+      "max": 99.05,
+      "sum": 76760.25,
+      "negatives": 0,
+      "zeros": 0
+     }
+    ]
+   }
+  }
+ }
+}

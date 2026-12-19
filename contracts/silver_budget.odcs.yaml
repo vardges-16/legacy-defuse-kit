@@ -1,0 +1,133 @@
+# Open Data Contract Standard (ODCS) v3. Checked by `ldk replay` (group 5).
+apiVersion: v3.0.2
+kind: DataContract
+id: urn:ldk:contract:silver_budget
+name: silver_budget
+version: 1.0.0
+status: active
+domain: FinOps
+dataProduct: Legacy Defuse Kit - Trust Ledger
+description:
+  purpose: Ready-for-Gold contract of lh_silver.dbo.silver_budget (Trust Ledger entity `budget`), written by nb_silver_budget.
+  usage: Read by usp_build_gold (wh_gold) and the sm_finops Direct Lake model.
+  limitations: Rows that break a row rule are in lh_trust.meta_quarantine / meta_merge_log, never here. Properties list the columns the offline replay also produces; the Fabric table adds audit and AI-review columns (see docs/data/source-to-target.md).
+team:
+- username: vardges.bokhyan
+  role: Data product owner
+servers:
+- server: fabric
+  type: custom
+  description: Microsoft Fabric lakehouse lh_silver (OneLake, Delta)
+- server: offline-replay
+  type: local
+  description: ldk replay (pandas), see src/ldk
+schema:
+- name: silver_budget
+  physicalName: lh_silver.dbo.silver_budget
+  logicalType: object
+  physicalType: table
+  properties:
+  - name: department_code
+    logicalType: string
+    required: true
+    description: copy
+  - name: department_name
+    logicalType: string
+    required: true
+    description: most frequent spelling per department_code
+    tags:
+    - dq:B08
+  - name: department_name_raw
+    logicalType: string
+    required: true
+    description: copy (audit)
+  - name: cost_center_code
+    logicalType: string
+    required: true
+    description: left-pad to 4 digits
+    tags:
+    - dq:B02
+  - name: cost_center_name
+    logicalType: string
+    required: true
+  - name: fiscal_year
+    logicalType: integer
+    required: true
+    description: integer
+  - name: budget_month
+    logicalType: date
+    required: true
+    description: yyyy-MM-dd, MM/dd/yyyy -> first of month
+    tags:
+    - dq:B06
+  - name: budget_cost_usd
+    logicalType: number
+    required: true
+    description: x1000 when amount*1000 / cost-center-year median is within [0.5, 2]
+    tags:
+    - dq:B03
+  - name: budget_cost_source
+    logicalType: number
+    required: true
+    description: numeric as delivered (reconciles with Bronze)
+  - name: amount_scaled_x1000
+    logicalType: boolean
+    required: true
+    description: true when the x1000 fix applied
+    tags:
+    - dq:B03
+  - name: cc_has_application
+    logicalType: boolean
+    required: true
+    description: cost center owns at least one application
+    tags:
+    - dq:B07
+  - name: _row_hash
+    logicalType: string
+    required: true
+    description: 'Lineage key: sha256 of the Bronze row''s data columns. Joins to meta_quarantine / meta_merge_log.'
+    primaryKey: true
+  quality:
+  - name: month_present
+    type: custom
+    engine: ldk
+    implementation: budget_month.notna()
+    description: 'SQL: budget_month IS NOT NULL (enforced as materialized lake view CHECK ... ON MISMATCH FAIL in nb_silver_contract)'
+    mustBe: 0
+    unit: rows violating
+  - name: amount_positive
+    type: custom
+    engine: ldk
+    implementation: budget_cost_usd >= 0
+    description: 'SQL: budget_cost_usd >= 0 (enforced as materialized lake view CHECK ... ON MISMATCH FAIL in nb_silver_contract)'
+    mustBe: 0
+    unit: rows violating
+  - name: cost_center_4_digits
+    type: custom
+    engine: ldk
+    implementation: cost_center_code.str.len() == 4
+    description: 'SQL: length(cost_center_code) = 4 (enforced as materialized lake view CHECK ... ON MISMATCH FAIL in nb_silver_contract)'
+    mustBe: 0
+    unit: rows violating
+  - name: one_line_per_cc_month
+    type: custom
+    engine: ldk
+    implementation: ~duplicated(['cost_center_code','budget_month'])
+    description: 'SQL: count(*) = count(distinct cost_center_code, budget_month)'
+    mustBe: 0
+    unit: rows violating
+  - name: lineage_kept
+    type: custom
+    engine: ldk
+    implementation: _row_hash.notna()
+    description: 'SQL: _row_hash IS NOT NULL (enforced as materialized lake view CHECK ... ON MISMATCH FAIL in nb_silver_contract)'
+    mustBe: 0
+    unit: rows violating
+slaProperties:
+- property: latency
+  value: 1
+  unit: d
+  description: refreshed by one_pipeline_to_rule_them_all
+- property: completeness
+  value: rows_in = rows_out + quarantined + merged
+  description: Trust Ledger check 2
