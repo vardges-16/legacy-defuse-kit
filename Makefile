@@ -41,7 +41,7 @@ catalog:         ## KPI catalogue + Gold data dictionary from the sm_finops TMDL
 	ldk catalog
 
 diagrams:        ## redraw docs/diagrams/01-04 (needs playwright + Chrome)
-	python docs/diagrams/src/build.py
+	python docs/diagrams/src/arch.py && python docs/diagrams/src/build.py
 
 docs: s2t catalog  ## regenerate every generated doc
 

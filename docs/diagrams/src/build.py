@@ -403,7 +403,7 @@ def model() -> str:
     return page("Data model and gated AI", "A star schema analysts can read, and AI that can only help, never break the numbers", body, right)
 
 
-PAGES = {"01_architecture": arch, "02_trust_ledger": ledger, "03_results_dashboard": results, "04_data_model_ai": model}
+PAGES = {"02_trust_ledger": ledger, "03_results_dashboard": results, "04_data_model_ai": model}
 
 
 def main(only: list[str] | None = None) -> None:
