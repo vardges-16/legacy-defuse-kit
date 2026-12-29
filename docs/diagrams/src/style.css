@@ -1,9 +1,9 @@
-:root{--ink:#111827;--ink2:#4b5563;--ink3:#9ca3af;--line:#e5e7eb;--panel:#f6f7f9;--card:#fff;
---bronze:#b86b3f;--bronze-bg:#fbf1ea;--silver:#7c8796;--silver-bg:#f1f3f6;--gold:#c99a1c;--gold-bg:#fdf7e3;
---blue:#2563eb;--blue-bg:#eaf1ff;--green:#0f9d6b;--green-bg:#e7f7f0;--violet:#7c3aed;--violet-bg:#f3eefe;
---red:#dc4a3d;--red-bg:#fdecea;--amber:#f59e0b;--amber-bg:#fff6e5;--orange:#f28c28}
+:root{--ink:#ECF1F8;--ink2:#AEB9CB;--ink3:#7D8BA6;--line:#22304F;--panel:#0F182C;--card:#111B31;
+--bronze:#D9935F;--bronze-bg:rgba(217,147,95,.15);--silver:#AEB9CB;--silver-bg:rgba(174,185,203,.12);--gold:#E7BE4F;--gold-bg:rgba(231,190,79,.14);
+--blue:#5B9BFF;--blue-bg:rgba(91,155,255,.15);--green:#3CCB96;--green-bg:rgba(60,203,150,.13);--violet:#A688FF;--violet-bg:rgba(166,136,255,.15);
+--red:#F27B6E;--red-bg:rgba(242,123,110,.15);--amber:#F4AE4C;--amber-bg:rgba(244,174,76,.15);--orange:#F4AE4C}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;width:1600px;padding:44px 48px 36px;
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:radial-gradient(1100px 650px at 75% 0%,#13224A 0%,transparent 60%),radial-gradient(900px 600px at 0% 100%,#0F2A2A 0%,transparent 55%),#0A1020;width:1600px;padding:44px 48px 36px;
 -webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1,"cv11" 1}
 .head{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:26px}
 .head .t{display:flex;gap:16px;align-items:center}
@@ -15,7 +15,7 @@ h1{font-size:34px;font-weight:700;letter-spacing:-.02em}
 .val{font-size:13.5px;color:var(--ink);line-height:1.45;margin-top:2px}
 .mono{font-family:"JetBrains Mono","DejaVu Sans Mono",monospace;font-size:11.5px;color:var(--ink2)}
 .panel{background:var(--panel);border-radius:18px;padding:18px}
-.card{background:var(--card);border-radius:14px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(17,24,39,.04),0 4px 14px rgba(17,24,39,.04)}
+.card{background:var(--card);border-radius:14px;border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .ptitle{font-size:17px;font-weight:600;text-align:center;margin-bottom:14px}
 .ptitle span{color:var(--ink3);font-weight:500}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}

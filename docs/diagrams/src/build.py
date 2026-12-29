@@ -78,7 +78,7 @@ OWNED = sum(v.get("CMDB_SCOPE", 0) for v in N["quarterly"].values()) / K["effect
 def arch() -> str:
     def src(ic, name, detail, rows):
         return f"""<div class="card" style="padding:11px 12px;display:flex;gap:10px;align-items:center">
-<div style="width:34px;height:34px;border-radius:9px;background:var(--panel);display:grid;place-items:center">{icon(ic, '#374151', 19)}</div>
+<div style="width:34px;height:34px;border-radius:9px;background:var(--panel);display:grid;place-items:center">{icon(ic, '#C9D4E8', 19)}</div>
 <div style="flex:1"><div style="font-size:13.5px;font-weight:600">{name}</div><div style="font-size:11.5px;color:var(--ink2)">{detail}</div></div>
 <div class="mono" style="font-weight:600;color:var(--ink)">{rows}</div></div>"""
 
@@ -115,7 +115,7 @@ background:var(--{color}-bg);display:grid;place-items:center">{icon(ic, f'var(--
   <div class="lbl">Interface</div><div class="val"><b>Mirroring</b> for databases<br><b>OneLake shortcut</b> for files</div>
   <div class="lbl">Ownership</div><div class="val">read-only, nothing copied by hand</div></div>
  {arrow}
- <div class="panel" style="flex:1;background:#f3f6fb;border:1.5px dashed #c7d4ea">
+ <div class="panel" style="flex:1;background:#132347;border:1.5px dashed #2C4D8F">
   <div class="ptitle">Microsoft Fabric <span>· ldk-workspace · F2 · OneLake</span></div>
   <div style="display:flex;gap:0;align-items:stretch">
    {layer('bronze', 'bronze-bg', 'Bronze', 'lh_bronze', 'Raw data, as delivered', [
@@ -132,12 +132,12 @@ background:var(--{color}-bg);display:grid;place-items:center">{icon(ic, f'var(--
   </div>
   <div style="display:flex;justify-content:space-around;margin:6px 0 4px;color:var(--green);font-size:12px;font-weight:600">
    <span>↓ counts · hashes · totals</span><span>↓ quarantine · merge log · AI decisions</span><span>↓ amounts</span></div>
-  <div style="background:var(--green-bg);border:1.5px solid #9fdcc2;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:16px">
-   <div style="width:40px;height:40px;border-radius:11px;background:#fff;display:grid;place-items:center">{icon('shield', 'var(--green)', 24)}</div>
+  <div style="background:var(--green-bg);border:1.5px solid #2B7A5F;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:16px">
+   <div style="width:40px;height:40px;border-radius:11px;background:var(--card);display:grid;place-items:center">{icon('shield', 'var(--green)', 24)}</div>
    <div style="flex:1"><div style="font-size:15px;font-weight:700">Trust Ledger <span class="mono" style="font-weight:500">lh_trust</span></div>
    <div style="font-size:12.5px;color:var(--ink2)">every Bronze row ends in Silver, quarantine or the merge log · nothing silently dropped</div></div>
    <div style="text-align:center;padding:0 12px"><div style="font-size:22px;font-weight:700;color:var(--green)">35/35</div><div style="font-size:11px;color:var(--ink2)">nb_reconcile</div></div>
-   <div style="text-align:center;padding:0 12px;border-left:1px solid #b9e6d3"><div style="font-size:22px;font-weight:700;color:var(--green)">ISSUED</div><div style="font-size:11px;color:var(--ink2)">run certificate</div></div>
+   <div style="text-align:center;padding:0 12px;border-left:1px solid #2B7A5F"><div style="font-size:22px;font-weight:700;color:var(--green)">ISSUED</div><div style="font-size:11px;color:var(--ink2)">run certificate</div></div>
   </div>
   <div style="margin-top:10px;display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--ink2)">{icon('clock', 'var(--ink3)', 16)}
    pipeline <b style="color:var(--ink)">one_pipeline_to_rule_them_all</b> · daily · Bronze+Silver → Gold → reconcile → AI score → run audit</div>
@@ -177,7 +177,7 @@ def ledger() -> str:
         if q:
             tags += f'<span class="chip" style="background:var(--red-bg);color:var(--red)">{q:,} quarantined</span>'
         if m:
-            tags += f'<span class="chip" style="background:var(--amber-bg);color:#b45309">{m:,} merged</span>'
+            tags += f'<span class="chip" style="background:var(--amber-bg);color:#F4AE4C">{m:,} merged</span>'
         if not (q or m):
             tags = '<span class="chip" style="background:var(--panel);color:var(--ink2)">clean</span>'
         rows += f"""<div style="display:grid;grid-template-columns:170px 80px 1fr 250px 26px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)">
@@ -196,18 +196,18 @@ def ledger() -> str:
 <div class="mono" style="font-size:14px;font-weight:700;color:var(--green)">{g[k]['pass']}/{g[k]['total']}</div></div>""" for k, t, d in groups)
     selft = ["drop a Silver row", "change a row hash", "Gold drifts $100", "short Bronze load", "double-count budget",
              "hide quarantine", "negative budget", "duplicate job", "edit sealed verdict"]
-    st = "".join(f'<span class="chip" style="background:#fff;border:1px solid var(--line);color:var(--ink)">{icon("bolt", "var(--red)", 13, 2)}{s}</span>' for s in selft)
+    st = "".join(f'<span class="chip" style="background:var(--card);border:1px solid var(--line);color:var(--ink)">{icon("bolt", "var(--red)", 13, 2)}{s}</span>' for s in selft)
     gaps = N["gaps"]
     body = f"""
 <div style="display:grid;grid-template-columns:1fr 470px;gap:20px">
  <div>
-  <div class="card" style="padding:18px 22px;display:flex;align-items:center;gap:22px;background:linear-gradient(90deg,#f3f6fb,#fff)">
+  <div class="card" style="padding:18px 22px;display:flex;align-items:center;gap:22px;background:linear-gradient(90deg,#132347,#111B31)">
    <div style="font-size:13px;color:var(--ink2);width:130px;line-height:1.4"><b style="color:var(--ink)">The rule</b><br>for every table, every run</div>
    <div style="display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700">
     <span style="padding:8px 14px;border-radius:10px;background:var(--bronze-bg);color:var(--bronze)">rows in</span>=
     <span style="padding:8px 14px;border-radius:10px;background:var(--blue-bg);color:var(--blue)">kept in Silver</span>+
     <span style="padding:8px 14px;border-radius:10px;background:var(--red-bg);color:var(--red)">quarantined</span>+
-    <span style="padding:8px 14px;border-radius:10px;background:var(--amber-bg);color:#b45309">merged</span></div></div>
+    <span style="padding:8px 14px;border-radius:10px;background:var(--amber-bg);color:#F4AE4C">merged</span></div></div>
   <div class="card" style="padding:10px 22px 6px;margin-top:16px">
    <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0 4px">
     <div style="font-size:16px;font-weight:700">Where each Bronze row ended up</div>
@@ -227,7 +227,7 @@ def ledger() -> str:
  </div>
  <div style="display:flex;flex-direction:column;gap:16px">
   <div class="card" style="padding:14px 20px"><div style="font-size:16px;font-weight:700;margin-bottom:4px">{CERT['summary']['checks']} checks in 5 groups</div>{grp}</div>
-  <div class="card" style="padding:18px 20px;position:relative;overflow:hidden;border:1.5px solid #9fdcc2">
+  <div class="card" style="padding:18px 20px;position:relative;overflow:hidden;border:1.5px solid #2B7A5F">
    <div style="position:absolute;right:-18px;top:18px;transform:rotate(12deg);border:3px solid var(--green);color:var(--green);
     font-weight:800;font-size:24px;letter-spacing:.12em;padding:4px 14px;border-radius:8px;opacity:.9">ISSUED</div>
    <div style="font-size:16px;font-weight:700">Run certificate</div>
@@ -256,12 +256,12 @@ def results() -> str:
     for i, k in enumerate(qs):
         x = pl + i * bw + bw * 0.18
         w = bw * 0.64
-        bars += f'<rect x="{x:.1f}" y="{y(own[i]):.1f}" width="{w:.1f}" height="{y(0) - y(own[i]):.1f}" rx="3" fill="#2563eb"/>'
-        bars += f'<rect x="{x:.1f}" y="{y(own[i] + un[i]):.1f}" width="{w:.1f}" height="{y(own[i]) - y(own[i] + un[i]):.1f}" rx="3" fill="#f59e0b"/>'
+        bars += f'<rect x="{x:.1f}" y="{y(own[i]):.1f}" width="{w:.1f}" height="{y(0) - y(own[i]):.1f}" rx="3" fill="#5B9BFF"/>'
+        bars += f'<rect x="{x:.1f}" y="{y(own[i] + un[i]):.1f}" width="{w:.1f}" height="{y(own[i]) - y(own[i] + un[i]):.1f}" rx="3" fill="#F4AE4C"/>'
         lab = k.replace("20", "’", 1) + ("*" if k.endswith("Q4") and k.startswith("2026") else "")
-        bars += f'<text x="{x + w / 2:.1f}" y="{H - 12}" font-size="11.5" fill="#6b7280" text-anchor="middle">{lab}</text>'
-    grid = "".join(f'<line x1="{pl}" x2="{W - 10}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="#eef0f3"/>'
-                   f'<text x="{pl - 8}" y="{y(v) + 4:.1f}" font-size="11.5" fill="#9ca3af" text-anchor="end">${v // 1000}k</text>'
+        bars += f'<text x="{x + w / 2:.1f}" y="{H - 12}" font-size="11.5" fill="#93A2BF" text-anchor="middle">{lab}</text>'
+    grid = "".join(f'<line x1="{pl}" x2="{W - 10}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="#1E2A45"/>'
+                   f'<text x="{pl - 8}" y="{y(v) + 4:.1f}" font-size="11.5" fill="#66758F" text-anchor="end">${v // 1000}k</text>'
                    for v in range(0, top + 1, 100000))
     chart = f'<svg width="{W}" height="{H}">{grid}{bars}</svg>'
 
@@ -282,14 +282,14 @@ def results() -> str:
     legacy, real = 1.90e6, K["effective_cost_total"]
     bh = 210
     ba = f"""<svg width="300" height="270">
-<rect x="40" y="{30 + bh * (1 - legacy / real):.0f}" width="80" height="{bh * legacy / real:.0f}" rx="8" fill="#d1d5db"/>
-<rect x="170" y="30" width="80" height="{bh}" rx="8" fill="#2563eb"/>
-<rect x="170" y="30" width="80" height="{bh * (1 - legacy / real):.0f}" rx="8" fill="#0f9d6b"/>
-<text x="80" y="{22 + bh * (1 - legacy / real):.0f}" font-size="16" font-weight="700" text-anchor="middle" fill="#4b5563">$1.90M</text>
-<text x="210" y="22" font-size="16" font-weight="700" text-anchor="middle" fill="#111827">{money(real)}</text>
+<rect x="40" y="{30 + bh * (1 - legacy / real):.0f}" width="80" height="{bh * legacy / real:.0f}" rx="8" fill="#3A4664"/>
+<rect x="170" y="30" width="80" height="{bh}" rx="8" fill="#5B9BFF"/>
+<rect x="170" y="30" width="80" height="{bh * (1 - legacy / real):.0f}" rx="8" fill="#3CCB96"/>
+<text x="80" y="{22 + bh * (1 - legacy / real):.0f}" font-size="16" font-weight="700" text-anchor="middle" fill="#AEB9CB">$1.90M</text>
+<text x="210" y="22" font-size="16" font-weight="700" text-anchor="middle" fill="#ECF1F8">{money(real)}</text>
 <text x="210" y="{30 + bh * (1 - legacy / real) / 2 + 5:.0f}" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">+$0.68M</text>
-<text x="80" y="262" font-size="12.5" text-anchor="middle" fill="#6b7280">legacy report</text>
-<text x="210" y="262" font-size="12.5" text-anchor="middle" fill="#111827" font-weight="600">Legacy Defuse Kit</text></svg>"""
+<text x="80" y="262" font-size="12.5" text-anchor="middle" fill="#93A2BF">legacy report</text>
+<text x="210" y="262" font-size="12.5" text-anchor="middle" fill="#ECF1F8" font-weight="600">Legacy Defuse Kit</text></svg>"""
 
     def kcard(color, ic, n, k, note):
         return f"""<div class="kpi" style="--accent:var(--{color});flex:1"><div style="display:flex;justify-content:space-between;align-items:flex-start">
@@ -308,8 +308,8 @@ def results() -> str:
 <div style="display:grid;grid-template-columns:1fr 340px;gap:18px;margin-top:18px">
  <div class="card" style="padding:16px 20px"><div style="display:flex;justify-content:space-between;align-items:center">
   <div><div style="font-size:16px;font-weight:700">Who owns the spend, by quarter</div><div style="font-size:12px;color:var(--ink2)">FOCUS EffectiveCost · * Q4 2026 is October only</div></div>
-  <div style="display:flex;gap:14px;font-size:12px;color:var(--ink2)"><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#2563eb"></span> owned (CMDB)</span>
-  <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#f59e0b"></span> no owner</span></div></div>{chart}</div>
+  <div style="display:flex;gap:14px;font-size:12px;color:var(--ink2)"><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#5B9BFF"></span> owned (CMDB)</span>
+  <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#F4AE4C"></span> no owner</span></div></div>{chart}</div>
  <div class="card" style="padding:16px 20px"><div style="font-size:16px;font-weight:700">Before vs after</div>
   <div style="font-size:12px;color:var(--ink2)">what the legacy report could see</div>{ba}</div></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px">
@@ -355,18 +355,18 @@ def model() -> str:
             x2 = dx if x == lx else dx + dw
             y1, y2 = yy + fh / 2, dy[t] + dh / 2
             mxp = (x1 + x2) / 2
-            col = "#2563eb" if big else "#c7ced9"
+            col = "#5B9BFF" if big else "#3A4E7A"
             svg.append(f'<path d="M{x1},{y1} C{mxp},{y1} {mxp},{y2} {x2},{y2}" fill="none" stroke="{col}" stroke-width="{2.2 if big else 1.4}"/>')
             svg.append(f'<circle cx="{x2}" cy="{y2}" r="3.5" fill="{col}"/>')
     for n, d in dims:
-        svg.append(f'<rect x="{dx}" y="{dy[n]}" width="{dw}" height="{dh}" rx="12" fill="#fdf7e3" stroke="#e9cf7f" stroke-width="1.5"/>'
-                   f'<text x="{dx + dw / 2}" y="{dy[n] + 27}" font-size="15" font-weight="700" text-anchor="middle" fill="#111827">{n}</text>'
-                   f'<text x="{dx + dw / 2}" y="{dy[n] + 46}" font-size="11.5" text-anchor="middle" fill="#6b7280">{d}</text>')
+        svg.append(f'<rect x="{dx}" y="{dy[n]}" width="{dw}" height="{dh}" rx="12" fill="#2A2412" stroke="#8C7329" stroke-width="1.5"/>'
+                   f'<text x="{dx + dw / 2}" y="{dy[n] + 27}" font-size="15" font-weight="700" text-anchor="middle" fill="#ECF1F8">{n}</text>'
+                   f'<text x="{dx + dw / 2}" y="{dy[n] + 46}" font-size="11.5" text-anchor="middle" fill="#93A2BF">{d}</text>')
     for n, (x, yy, links, d, big) in pos.items():
-        fill, stroke = ("#eaf1ff", "#2563eb") if big else ("#ffffff", "#d6dbe3")
+        fill, stroke = ("#14244A", "#5B9BFF") if big else ("#111B31", "#2E3D60")
         svg.append(f'<rect x="{x}" y="{yy}" width="{fw}" height="{fh}" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="{2 if big else 1.3}"/>'
-                   f'<text x="{x + 16}" y="{yy + 24}" font-size="14" font-weight="700" fill="#111827">{n}</text>'
-                   f'<text x="{x + 16}" y="{yy + 42}" font-size="11.5" fill="#6b7280">{d}</text>')
+                   f'<text x="{x + 16}" y="{yy + 24}" font-size="14" font-weight="700" fill="#ECF1F8">{n}</text>'
+                   f'<text x="{x + 16}" y="{yy + 42}" font-size="11.5" fill="#93A2BF">{d}</text>')
     star = f'<svg width="{W}" height="{H}">{"".join(svg)}</svg>'
 
     def step(n, color, title, sub, extra=""):
@@ -378,26 +378,26 @@ def model() -> str:
     down = '<div style="margin:3px 0 3px 10px;color:var(--ink3);font-size:15px">↓</div>'
     ex = "".join(f'<span class="chip" style="background:var(--panel);color:var(--ink);font-family:monospace;font-weight:500">{a} → <b>{b}</b></span>'
                  for a, b in [("SLSCRM-PROD", "SLSCRM"), ("HR Portal", "HRPORT"), ("EDPLA", "EDPLAT"), ("BIL-L", "BILL")])
-    gate = f"""<div class="panel" style="width:470px;background:#fbfaff;border:1.5px solid #e4dbfb">
+    gate = f"""<div class="panel" style="width:470px;background:#120F26;border:1.5px solid #4A3A8C">
 <div class="ptitle">AI with a gate <span>· ai_resolve</span></div>
 {step(1, 'blue', 'Rules first', 'exact code · strip -PROD/-DEV suffix · exact name. Most values never reach the model.')}
 {down}{step(2, 'violet', 'ai.classify, closed label list', 'only distinct leftovers; the answer must be one of the 20 CMDB codes',
             f'<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">{ex}</div>')}
 {down}{step(3, 'violet', 'ai.similarity ≥ 0.6', 'the label must actually resemble the value')}
 {down}<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-left:42px">
- <div class="card" style="padding:10px 12px;border-color:#9fdcc2;background:var(--green-bg)"><div style="font-size:13px;font-weight:700;color:var(--green)">pass → accepted</div>
+ <div class="card" style="padding:10px 12px;border-color:#2B7A5F;background:var(--green-bg)"><div style="font-size:13px;font-weight:700;color:var(--green)">pass → accepted</div>
   <div style="font-size:11.5px;color:var(--ink2)">logged in meta_ai_decisions</div></div>
- <div class="card" style="padding:10px 12px;border-color:#fbd38d;background:var(--amber-bg)"><div style="font-size:13px;font-weight:700;color:#b45309">fail → human review</div>
+ <div class="card" style="padding:10px 12px;border-color:#7A5A1E;background:var(--amber-bg)"><div style="font-size:13px;font-weight:700;color:#F4AE4C">fail → human review</div>
   <div style="font-size:11.5px;color:var(--ink2)">nb_ai_review; approved = new rule</div></div></div>
 <div style="display:flex;gap:10px;margin-top:14px">
  <div class="kpi" style="--accent:var(--violet);flex:1"><div class="n">100%</div><div class="k">F1 vs answer key (target 95 %)</div></div>
  <div class="kpi" style="--accent:var(--green);flex:1"><div class="n">0</div><div class="k">rows AI can add, drop or merge</div></div></div>
 <div style="font-size:11.5px;color:var(--ink2);margin-top:10px">{icon('lock', 'var(--violet)', 14)} owner names and emails are hashed and never sent to the model</div></div>"""
     body = f"""<div style="display:flex;gap:20px;align-items:flex-start">
-<div class="panel" style="flex:1;background:#fff;border:1px solid var(--line)"><div class="ptitle">Gold star schema <span>· wh_gold → sm_finops (Direct Lake)</span></div>
+<div class="panel" style="flex:1;background:var(--card);border:1px solid var(--line)"><div class="ptitle">Gold star schema <span>· wh_gold → sm_finops (Direct Lake)</span></div>
 <div style="display:flex;gap:16px;justify-content:center;font-size:12px;color:var(--ink2);margin:-6px 0 6px">
-<span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#fdf7e3;border:1px solid #e9cf7f"></span> dimension</span>
-<span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#fff;border:1px solid #d6dbe3"></span> fact</span>
+<span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#2A2412;border:1px solid #8C7329"></span> dimension</span>
+<span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--card);border:1px solid #2E3D60"></span> fact</span>
 <span style="color:var(--blue);font-weight:600">— main cost fact</span></div>{star}</div>{gate}</div>"""
     right = '<div class="by">Data model &amp; AI<br>14 tables · 48 measures · gated AI Functions</div>'
     return page("Data model and gated AI", "A star schema analysts can read, and AI that can only help, never break the numbers", body, right)
