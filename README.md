@@ -1,7 +1,5 @@
 # Legacy Defuse Kit
 
-[![ci](https://github.com/EPAM-Fabric-Hackhathon/de-dust2/actions/workflows/ci.yml/badge.svg)](https://github.com/EPAM-Fabric-Hackhathon/de-dust2/actions/workflows/ci.yml)
-
 **AI-Accelerated Legacy-to-Fabric Modernization Factory**, team **de_dust2**. Zontique Corp's cost, CMDB, budget, license and backup data move out of five legacy systems into Microsoft Fabric, are cleaned with rules and gated AI, and a Trust Ledger proves that nothing was lost.
 
 ![Architecture](docs/diagrams/01_architecture.png)
