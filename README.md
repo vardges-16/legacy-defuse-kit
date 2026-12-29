@@ -13,6 +13,7 @@ make data replay verify      # 5 legacy systems -> Bronze -> Silver -> Gold -> 8
 
 Expected: `86/86 checks PASS -> ISSUED`, `self-test: 9/9 planted defects caught`. The rules path of the Fabric
 notebooks is replayed in pandas (`src/ldk`). AI steps run only in Fabric. See [offline replay](docs/offline-replay.md).
+Interactive walkthrough (open in a browser): [docs/demo/flow/index.html](docs/demo/flow/index.html), follow one bad row through the pipeline.
 Docs for every role: [docs/README.md](docs/README.md) · [executive summary](docs/executive-summary.md).
 
 ## Results

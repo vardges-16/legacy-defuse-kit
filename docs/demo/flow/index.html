@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy Defuse Kit: follow a bad row</title>
+<meta name="claude:search" content="An interactive walkthrough of the Legacy Defuse Kit data pipeline on Microsoft Fabric. Pick a planted data defect, such as a duplicated export, a tag typo or a negative budget line, and watch the row travel from the legacy source through Bronze, Silver and Gold while the Trust Ledger counts it. Dark pipeline diagram with an animated record, an inspector showing each change and live reconciliation checks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#0A1020;--p:#0F182C;--p2:#141F38;--ln:#22304F;--ink:#ECF1F8;--mut:#9AA8C3;--dim:#66758F;
+--bz:#D9935F;--sv:#AEB9CB;--au:#E7BE4F;--bl:#5B9BFF;--gr:#3CCB96;--vi:#A688FF;--am:#F4AE4C;--rd:#F27B6E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1100px 600px at 75% -10%,#15265A 0%,transparent 60%),var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0;line-height:1.1}
+.mono,code{font-family:"JetBrains Mono",ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 20px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.top h1{font-size:clamp(30px,4vw,46px)}
+.top p{color:var(--mut);margin:8px 0 0;max-width:720px}
+.brand{display:flex;gap:10px;align-items:center;color:var(--mut);font-size:14px}
+.brand img{width:22px;height:22px}
+</style>
+<header class="top">
+  <div>
+    <div class="brand"><img src="icons/fabric_48_color.svg" alt="">Legacy Defuse Kit · Microsoft Fabric</div>
+    <h1 style="margin-top:10px">Follow a bad row through the pipeline</h1>
+    <p>Pick a defect planted in Zontique’s legacy data. Watch where it enters, which rule catches it, what changes, and how the Trust Ledger proves nothing was lost.</p>
+  </div>
+</header>
+
+<style>
+.scen{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.scen button{flex:none;scroll-snap-align:start;text-align:left;background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;min-height:44px;min-width:180px}
+.scen button b{display:block;font-size:14px}
+.scen button span{font-size:12.5px;color:var(--mut)}
+.scen button[aria-pressed=true]{background:#1B2B52;border-color:var(--bl)}
+.scen .tag{float:right;font-size:11px;font-weight:600;border-radius:6px;padding:1px 6px;margin-left:8px;background:#1A2643;color:var(--mut)}
+</style>
+<nav class="scen" id="scen" aria-label="Defect scenarios"></nav>
+
+<style>
+.stage{position:relative;margin-top:16px;background:linear-gradient(180deg,rgba(64,110,220,.08),rgba(64,110,220,.02));border:1px solid #2A447F;border-radius:20px;padding:18px 18px 16px}
+.lane{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.st{background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:12px 12px 14px;position:relative;transition:border-color .3s,box-shadow .3s;min-height:168px}
+.st.on{border-color:var(--c,var(--bl));box-shadow:0 0 0 1px var(--c,var(--bl)),0 8px 30px rgba(0,0,0,.35)}
+.st h3{font-size:15px;display:flex;gap:8px;align-items:center}
+.st h3 img{width:24px;height:24px;flex:none}
+.st .it{font-size:12px;color:var(--mut);margin-top:2px}
+.st .slot{height:64px;margin-top:12px;border:1px dashed #2A3A5E;border-radius:10px}
+.st:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:2px;background:#3A4E7A}
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:14px;margin-top:16px}
+.bin{border-radius:14px;padding:10px 12px;background:rgba(8,30,24,.55);border:1px solid #23584A;min-height:118px;transition:box-shadow .3s}
+.bin.on{box-shadow:0 0 0 2px var(--c)}
+.bin h3{font-size:14px;color:#CFEFE2}
+.bin .it{font-size:12px;color:#9FD7C2}
+.bin .slot{height:46px;margin-top:8px}
+.ledger{border-radius:14px;padding:12px 14px;background:rgba(8,30,24,.55);border:1px solid #2B7A5F}
+.ledger h3{font-size:14px;color:#CFEFE2}
+.eq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:13px}
+.eq b{font-family:"JetBrains Mono",monospace;font-size:17px;padding:2px 8px;border-radius:7px;background:#0E2A22}
+.lights{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.lt{font-size:12px;border-radius:999px;padding:3px 10px;background:#122A24;color:#9FD7C2;border:1px solid #23584A}
+.lt.ok{background:#134734;color:#BDF5DD;border-color:#3CCB96}
+.lt.wait{opacity:.55}
+.tok{position:absolute;left:0;top:0;width:150px;padding:7px 10px;border-radius:10px;font-size:12px;line-height:1.3;background:#F4F7FC;color:#111827;box-shadow:0 6px 22px rgba(0,0,0,.45);transition:transform .9s cubic-bezier(.4,.1,.2,1),background .4s,opacity .4s;z-index:3;pointer-events:none}
+.tok b{display:block;font-size:12.5px}
+.tok i{font-style:normal;font-size:11px;color:#4B5563}
+.tok.bad{background:#FFE3DF}
+.tok.fixed{background:#DDF6EA}
+.tok.merged{background:#FFF0D6}
+.tok.ghost{opacity:.35}
+@media(max-width:900px){.lane{grid-template-columns:repeat(3,minmax(0,1fr))}.bins{grid-template-columns:repeat(2,minmax(0,1fr))}.st:not(:last-child)::after{display:none}.tok{width:120px}}
+</style>
+<section class="stage" id="stage" aria-label="Pipeline">
+  <div class="lane" id="lane"></div>
+  <div class="bins">
+    <div class="bin" id="b_q" style="--c:var(--rd)"><h3>Quarantine</h3><div class="it mono">meta_quarantine</div><div class="slot" data-slot="q"></div></div>
+    <div class="bin" id="b_m" style="--c:var(--am)"><h3>Merge log</h3><div class="it mono">meta_merge_log</div><div class="slot" data-slot="m"></div></div>
+    <div class="bin" id="b_g" style="--c:var(--am)"><h3>Completeness</h3><div class="it mono">meta_completeness</div><div class="slot" data-slot="g"></div></div>
+    <div class="ledger">
+      <h3>Trust Ledger · this entity</h3>
+      <div class="eq" id="eq"></div>
+      <div class="lights" id="lights"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.ctl button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ln);background:var(--p2);font-weight:600}
+.ctl button.pri{background:var(--bl);border-color:var(--bl);color:#08111F}
+.ctl .prog{flex:1;min-width:160px;height:6px;border-radius:9px;background:#1A2643;overflow:hidden}
+.ctl .prog i{display:block;height:100%;background:var(--bl);width:0;transition:width .5s}
+.ctl .n{font-size:13px;color:var(--mut)}
+.insp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.card{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:18px 20px}
+.card h2{font-size:24px}
+.card .ran{display:inline-flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;background:#17223D;border:1px solid #23314F;border-radius:8px;padding:5px 10px}
+.card .ran img{width:18px;height:18px}
+.card p{color:#CFD8E8;margin:10px 0 0}
+.rec{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.rec td{padding:6px 8px;border-top:1px solid #1E2A45;vertical-align:top}
+.rec td:first-child{color:var(--mut);width:46%;overflow-wrap:anywhere;font-family:"JetBrains Mono",monospace;font-size:12px}
+.rec td:last-child{font-family:"JetBrains Mono",monospace;font-size:12px;overflow-wrap:anywhere}
+.rec tr.ch td:last-child{color:#BDF5DD}
+.rec s{color:#F2A49B;text-decoration-thickness:1.5px;margin-right:6px}
+.rec tr.ch td:first-child::before{content:"● ";color:var(--gr)}
+@media(max-width:800px){.insp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="ctl">
+  <button id="back" aria-label="Previous step">◀ Back</button>
+  <button id="play" class="pri">▶ Play</button>
+  <button id="next" aria-label="Next step">Next ▶</button>
+  <button id="reset">Restart</button>
+  <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+  <span class="n" id="count"></span>
+</div>
+<div class="insp">
+  <article class="card" aria-live="polite">
+    <div class="n" id="where" style="font-size:13px;color:var(--mut)"></div>
+    <h2 id="title" style="margin-top:6px"></h2>
+    <p id="body"></p>
+    <div class="ran" id="ran"></div>
+  </article>
+  <article class="card">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><h3 style="font-size:17px">The record</h3><span class="n" id="recsrc" style="font-size:12px;color:var(--dim)"></span></div>
+    <table class="rec" id="rec"></table>
+  </article>
+</div>
+
+<style>
+.tot{margin-top:28px}
+.tot h2{font-size:clamp(24px,3vw,32px)}
+.tot .sub{color:var(--mut);margin:6px 0 16px}
+.trow{display:grid;grid-template-columns:180px minmax(0,1fr) 90px;gap:12px;align-items:center;padding:7px 0;border-top:1px solid #1C2741;font-size:14px}
+.tbar{height:14px;border-radius:5px;background:#16213B;overflow:hidden;display:flex}
+.tbar i{display:block;height:100%}
+.tnum{text-align:right;font-family:"JetBrains Mono",monospace;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:30px}
+.stat span{font-size:13px;color:var(--mut)}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.trow{grid-template-columns:120px minmax(0,1fr) 70px}}
+.foot{margin-top:24px;font-size:12.5px;color:var(--dim)}
+</style>
+<section class="tot">
+  <h2>The whole run: 290,061 rows in, 0 lost</h2>
+  <p class="sub">Every row of the five systems, as the offline replay of the pipeline counted it (seed 42). Silver is blue, quarantined red, merged duplicates amber.</p>
+  <div class="stats">
+    <div class="stat"><b>290,061</b><span>rows entered Bronze</span></div>
+    <div class="stat"><b>56</b><span>quarantined with a reason</span></div>
+    <div class="stat"><b>1,819</b><span>duplicates merged into a survivor</span></div>
+    <div class="stat"><b>86/86</b><span>checks pass, certificate issued</span></div>
+  </div>
+  <div id="totals"></div>
+  <p class="foot">Records shown are real rows from the generated Zontique data; hashes are the replay’s own. AI steps run in Fabric only. Icons: Microsoft Fabric (MIT).</p>
+</section>
+
+</div>
+<script>
+{
+const ST = [
+  {id:"src", n:"Legacy source", it:"Snowflake · Azure SQL · files", ic:"sql_database_64_item", c:"var(--sv)"},
+  {id:"land", n:"Land", it:"Mirroring · OneLake shortcut", ic:"mirrored_generic_database_64_item", c:"var(--bl)"},
+  {id:"bronze", n:"Bronze", it:"lh_bronze · as delivered", ic:"lakehouse_64_item", c:"var(--bz)"},
+  {id:"silver", n:"Silver", it:"lh_silver · rules + gated AI", ic:"lakehouse_64_item", c:"var(--sv)"},
+  {id:"gold", n:"Gold", it:"wh_gold · star schema", ic:"data_warehouse_64_item", c:"var(--au)"},
+  {id:"serve", n:"Serve", it:"sm_finops · report", ic:"report_64_item", c:"var(--bl)"}
+];
+const NB = "notebook_64_item";
+// Each step: at = {tokenIndex: stationId | 'q' | 'm' | 'g' | null}, look = {tokenIndex: 'bad'|'fixed'|'merged'|'ghost'|''}
+const SC = [
+ {id:"dup", t:"Day exported twice", s:"Snowflake cost · C01", entity:"cost", src:"focus_azure_202608_rerun_20260815.csv",
+  toks:[{b:"log-mfgexe-mon-prod", i:"export r1 · $12.41"},{b:"log-mfgexe-mon-prod", i:"export r2 · $12.41"}],
+  steps:[
+   {at:{0:"src",1:"src"}, look:{0:"bad",1:"bad"}, t:"The same line arrives twice", b:"Azure re-ran the export for 15 August. Every line of that day is delivered again, with a new export id. Summed as-is, the day’s cost doubles.", ran:["Snowflake","ZONTIQUE_LEGACY.COST.FOCUS_COST"],
+    rec:[["ResourceName","log-mfgexe-mon-prod"],["ChargePeriodStart","2026-08-15"],["BilledCost","12.409991"],["x_ExportRunId","azure-202608-r1 / azure-202608-r2",1]], L:{in:2}},
+   {at:{0:"land",1:"land"}, look:{0:"bad",1:"bad"}, t:"Mirrored into Fabric unchanged", b:"Mirroring copies both rows in near real time. It also stamps each copy with its own row id, which is why our first de-duplication found nothing (fixed: that column is left out of the content hash).", ran:["mir_snowflake","Fabric Mirroring"],
+    rec:[["metadata$row_id","unique per copy",1]], L:{in:2}},
+   {at:{0:"bronze",1:"bronze"}, look:{0:"bad",1:"bad"}, t:"Bronze fingerprints both rows", b:"Each row gets a SHA-256 _row_hash over its data columns. The two hashes differ (the export id differs), but their content hash, which ignores the export id and the mirror’s row id, is identical.", ran:["lh_bronze","with_row_hash()"],
+    rec:[["_row_hash (r1)","1c93031fece8…3a24639",1],["_row_hash (r2)","9cfd295bca70…e634ccdb",1],["_content_hash","174d94035b42…02edc42f5c20 (both)",1]], L:{in:2,lights:[1]}},
+   {at:{0:"silver",1:"m"}, look:{0:"fixed",1:"merged"}, t:"One kept, one merged, nothing dropped", b:"De-duplication on the content hash keeps the first export. The re-run copy is not deleted: it goes to the merge log with reason EXPORT_RERUN and the hash of the row that survived. 277 lines of that day are handled this way.", ran:["nb_silver_cost","dedupe(…, reason=\"EXPORT_RERUN\")"],
+    rec:[["kept","1c93031fece8… (r1)",1],["merge_log.reason_code","EXPORT_RERUN",1],["merge_log.survivor_hash","1c93031fece8…",1]], L:{in:2,kept:1,m:1,lights:[1,2]}},
+   {at:{0:"gold",1:"m"}, look:{0:"fixed",1:"merged"}, t:"Gold counts it once", b:"fact_cost holds the surviving line only, so the day’s total is right. The amount check compares Bronze ($24.82) with Silver ($12.41) plus merged ($12.41).", ran:["usp_build_gold","wh_gold.dbo.fact_cost"],
+    rec:[["fact_cost.billed_cost","12.409991",1],["application_code","MFGEXE"]], L:{in:2,kept:1,m:1,lights:[1,2,3]}},
+   {at:{0:"serve",1:"m"}, look:{0:"fixed",1:"merged"}, t:"Balanced: 2 = 1 + 0 + 1", b:"nb_reconcile proves rows and amounts balance at every layer. Cost total after de-duplication: $2,581,544.80, exact to the cent against the answer key.", ran:["nb_reconcile","35 checks"],
+    rec:[["check 2 · rows","2 = 1 + 0 + 1 ✓",1],["check 2 · amount","24.82 = 12.41 + 12.41 ✓",1]], L:{in:2,kept:1,m:1,lights:[1,2,3],done:1}}
+  ]},
+ {id:"typo", t:"Tag typo", s:"Snowflake cost · C04", entity:"cost", src:"focus_azure_202401.csv",
+  toks:[{b:"vm-edplat-data-prod-02", i:"tag app = EDPLA"}],
+  steps:[
+   {at:{0:"src"}, look:{0:"bad"}, t:"The owner tag is misspelled", b:"A VM line carries the tag application = \"EDPLA\". No application has that code, so the legacy report could not assign the $4.15.", ran:["Snowflake","FOCUS_COST.Tags"],
+    rec:[["ResourceName","vm-edplat-data-prod-02"],["ChargePeriodStart","2024-01-01"],["BilledCost","4.1472"],["Tags.application","EDPLA",1]], L:{in:1}},
+   {at:{0:"bronze"}, look:{0:"bad"}, t:"Landed and fingerprinted", b:"Mirrored as delivered. Bronze never changes a value; it only adds lineage columns.", ran:["lh_bronze","_row_hash"], rec:[["_row_hash","da50c00d657e…ef34ee06",1]], L:{in:1,lights:[1]}},
+   {at:{0:"silver"}, look:{0:"bad"}, t:"Rules first: no match", b:"Tag keys are normalised (APP, app_code, Application → application). The value is then tried as an exact code, with -PROD/-DEV suffixes stripped, and as an exact app name. EDPLA matches none, so it becomes a leftover.", ran:["nb_silver_cost","rule_app()"],
+    rec:[["rule: exact code","no"],["rule: strip suffix","no"],["rule: app name","no"],["status","leftover → AI",1]], L:{in:1}},
+   {at:{0:"silver"}, look:{0:"fixed"}, t:"Gated AI picks from a closed list", b:"Only the distinct leftover value is sent to ai.classify, and the answer must be one of the 20 CMDB codes. It must also pass an ai.similarity score of 0.6. Below that it would wait for a person in nb_ai_review. The decision is logged.", ran:["copilot_48_color","ai.classify + ai.similarity"],
+    rec:[["ai.classify","EDPLAT",1],["similarity gate","passed (≥ 0.6)",1],["logged in","meta_ai_decisions",1]], L:{in:1}},
+   {at:{0:"silver"}, look:{0:"fixed"}, t:"The CMDB agrees", b:"The line’s resource group rg-edplat-data-prod-eastus2-001 is owned by EDPLAT in the CMDB, so the cost is attributed by scope and the tag no longer conflicts. CMDB always wins over a tag.", ran:["nb_silver_cost","silver_cmdb_scopes join"],
+    rec:[["scope_key","rg-edplat-data-prod-eastus2-001"],["application_code","EDPLAT",1],["cost_center","3170",1],["allocation_method","CMDB_SCOPE",1]], L:{in:1,kept:1,lights:[1,2]}},
+   {at:{0:"serve"}, look:{0:"fixed"}, t:"Owned in the report", b:"Through Gold to the Direct Lake model: the line now counts toward Enterprise Data Platform’s spend. Across all tasks the AI scored F1 100% against the answer key.", ran:["sm_finops","Cost by application"],
+    rec:[["fact_cost.application_code","EDPLAT",1],["owned spend","91.9% of $2.58M"]], L:{in:1,kept:1,lights:[1,2,3],done:1}}
+  ]},
+ {id:"neg", t:"Negative budget", s:"Snowflake FIN · B04", entity:"budget", src:"financial_budget.csv",
+  toks:[{b:"0410 · Apr 2026", i:"budget −$7,000.00"}],
+  steps:[
+   {at:{0:"src"}, look:{0:"bad"}, t:"A budget line below zero", b:"Plant Operations, Riverside has −7,000.00 for April 2026. A budget can’t be negative: someone typed the sign wrong, or meant a correction.", ran:["Snowflake","ZONTIQUE_LEGACY.FIN.BUDGET"],
+    rec:[["cost_center_code","0410"],["budget_month","2026-04-01"],["budget_cost","-7000.00",1]], L:{in:1}},
+   {at:{0:"bronze"}, look:{0:"bad"}, t:"Kept as delivered in Bronze", b:"Bronze stores it untouched, so the source total still reconciles: source amount = Bronze amount.", ran:["lh_bronze","_row_hash"], rec:[["_row_hash","437ec0d0d133…d8199f94",1]], L:{in:1,lights:[1]}},
+   {at:{0:"q"}, look:{0:"bad"}, t:"Quarantined with a reason", b:"The rule never guesses the fix. The row moves to the quarantine table with reason NEGATIVE_AMOUNT and its key, for finance to correct at the source.", ran:["nb_silver_budget","quarantine(…, \"NEGATIVE_AMOUNT\")"],
+    rec:[["meta_quarantine.reason_code","NEGATIVE_AMOUNT",1],["record_key","0410",1]], L:{in:1,q:1,lights:[1,2]}},
+   {at:{0:"q"}, look:{0:"bad"}, t:"Out of Gold, still accounted for", b:"Budget vs actual leaves the line out. The ledger still balances, because quarantined rows count: 1 in = 0 kept + 1 quarantined + 0 merged. A data contract also stops any negative budget reaching Gold.", ran:["nb_reconcile","check 2 + contract amount_positive"],
+    rec:[["check 2 · rows","1 = 0 + 1 + 0 ✓",1],["contract","budget_cost_usd ≥ 0 ✓",1]], L:{in:1,q:1,lights:[1,2,3],done:1}}
+  ]},
+ {id:"k", t:"Amount in thousands", s:"Snowflake FIN · B03", entity:"budget", src:"financial_budget.csv",
+  toks:[{b:"3590 · Mar 2025", i:"budget $3.50"}],
+  steps:[
+   {at:{0:"src"}, look:{0:"bad"}, t:"$3.50 for a whole month", b:"Legal & Compliance shows 3.50 for March 2025, where every other month is about 3,500. Someone entered thousands.", ran:["Snowflake","FIN.BUDGET"],
+    rec:[["cost_center_code","3590"],["budget_month","2025-03-01"],["budget_cost","3.50",1]], L:{in:1}},
+   {at:{0:"bronze"}, look:{0:"bad"}, t:"Bronze keeps 3.50", b:"Untouched, so the source total still matches Bronze.", ran:["lh_bronze","_row_hash"], rec:[["budget_cost","3.50"]], L:{in:1,lights:[1]}},
+   {at:{0:"silver"}, look:{0:"fixed"}, t:"Scaled, flagged, original kept", b:"3.50 × 1000 = 3,500 sits between half and double of the cost center’s median for the year, so it is scaled and flagged. The delivered value is kept in its own column so totals still reconcile with Bronze.", ran:["nb_silver_budget","×1000 if ratio in [0.5, 2]"],
+    rec:[["budget_cost_source","3.50"],["budget_cost_usd","3500.00",1],["amount_scaled_x1000","true",1]], L:{in:1,kept:1,lights:[1,2]}},
+   {at:{0:"serve"}, look:{0:"fixed"}, t:"Budget vs actual is right", b:"Gold uses the corrected 3,500. The flag stays visible in the report, so finance can confirm it with the budget owner.", ran:["usp_build_gold","fact_budget_vs_actual"],
+    rec:[["fact_budget.budget_cost","3500.00",1],["check 3 · silver = gold","✓",1]], L:{in:1,kept:1,lights:[1,2,3],done:1}}
+  ]},
+ {id:"drift", t:"Column renamed", s:"VM backup files · D07", entity:"vm_backup_jobs", src:"backup_jobs_20260916.csv",
+  toks:[{b:"vm-mfgexe-mon-prod-01", i:"BackupSizeGB = 18.75"}],
+  steps:[
+   {at:{0:"src"}, look:{0:"bad"}, t:"The file layout changed", b:"From 16 September the backup report renames BACKUP_SIZE_GB to BackupSizeGB and adds SOURCE_REGION. A fixed-schema load would fail, or silently load empty sizes.", ran:["ADLS","vm-backups/jobs"],
+    rec:[["header","…, STATUS, BackupSizeGB, ERROR_CODE, SOURCE_REGION",1],["job_id","9c598e22-fde6-…"],["BackupSizeGB","18.75",1]], L:{in:1}},
+   {at:{0:"land"}, look:{0:"bad"}, t:"Read through the shortcut", b:"The files stay in storage; OneLake reads them in place. Each file gets a manifest row: name, size, rows, header.", ran:["one_lake_48_color","Files/landing/vm-backups"], rec:[["meta_file_manifest","backup_jobs_20260916.csv",1]], L:{in:1}},
+   {at:{0:"bronze"}, look:{0:"fixed"}, t:"Aliased to the known name", b:"nb_bronze_files maps the drifted header back to backup_size_gb, keeps the new column, and stamps the row with schema version v2.", ran:["nb_bronze_files","ALIASES + _schema_version"],
+    rec:[["backup_size_gb","18.75",1],["source_region","westeurope",1],["_schema_version","v2",1]], L:{in:1,lights:[1]}},
+   {at:{0:"serve"}, look:{0:"fixed"}, t:"All 11,098 job rows kept", b:"Files on both layouts load into one table, and the source row count still equals Bronze. The job flows on to Silver and the backup coverage report.", ran:["nb_reconcile","check 1 · rows"],
+    rec:[["check 1 · rows","11,098 = 11,098 ✓",1]], L:{in:1,kept:1,lights:[1,2,3],done:1}}
+  ]},
+ {id:"miss", t:"Missing daily file", s:"VM backup files · D08", entity:"vm_backup_jobs", src:"backup_jobs_20260727.csv",
+  toks:[{b:"backup_jobs_20260727.csv", i:"never delivered"}],
+  steps:[
+   {at:{0:"src"}, look:{0:"ghost"}, t:"A day with no file", b:"One file a day is expected. 27 July never arrived. Nothing in the data says so: a missing file is just an absence.", ran:["ADLS","vm-backups/jobs"], rec:[["expected","backup_jobs_20260727.csv",1],["delivered","no",1]], L:{in:0}},
+   {at:{0:"land"}, look:{0:"ghost"}, t:"The manifest has a hole", b:"The manifest lists 26 and 28 July, but no 27th. Comparing the expected days with the delivered ones finds the gap.", ran:["nb_bronze_files","file manifest"], rec:[["2026-07-26","delivered"],["2026-07-27","missing",1],["2026-07-28","delivered"]], L:{in:0}},
+   {at:{0:"g"}, look:{0:"bad"}, t:"Flagged, never filled in", b:"A MISSING_DAILY_FILE gap goes to meta_completeness. No estimate is invented: totals stay exactly what the source delivered. 3 such files were found, plus 1 missing Google Cloud day and 2 budget months.", ran:["nb_bronze_files","log_gap(…, \"MISSING_DAILY_FILE\")"],
+    rec:[["gap_type","MISSING_DAILY_FILE",1],["expected_key","2026-07-27",1]], L:{in:0,g:1,lights:[1,2,3],done:1}}
+  ]},
+ {id:"shadow", t:"Spend nobody owns", s:"Snowflake cost · C08", entity:"cost", src:"FOCUS_COST",
+  toks:[{b:"sqldb-legerp-data-prod", i:"rg-legerp-data-prod-…"}],
+  steps:[
+   {at:{0:"src"}, look:{0:"bad"}, t:"A resource group the CMDB doesn’t know", b:"A SQL Database line costs $38.23 on 4 October 2024 in rg-legerp-data-prod-northeurope-001. That scope appears nowhere in the CMDB.", ran:["Snowflake","FOCUS_COST"], rec:[["ResourceName","sqldb-legerp-data-prod"],["EffectiveCost","38.228265"],["scope","rg-legerp-data-prod-northeurope-001",1]], L:{in:1}},
+   {at:{0:"silver"}, look:{0:"bad"}, t:"No owner, so flagged, not guessed", b:"The scope finds no CMDB owner and the line has no usable tag. It is kept, marked UNALLOCATED and is_shadow_it, instead of being forced onto a random application.", ran:["nb_silver_cost","allocation rules"],
+    rec:[["application_code","null",1],["allocation_method","UNALLOCATED",1],["is_shadow_it","true",1]], L:{in:1,kept:1,lights:[1,2]}},
+   {at:{0:"serve"}, look:{0:"fixed"}, t:"Visible as shadow IT", b:"The report lists the scope with its total: $54.0k over 4,548 lines. 7 such scopes hold $210.7k. Next step is a decision for an owner, not a data rule.", ran:["rpt_finops_executive","Allocation & hygiene"],
+    rec:[["scope total","$54,032.93 · 4,548 lines",1],["all shadow IT","$210,665.85 · 7 scopes",1]], L:{in:1,kept:1,lights:[1,2,3],done:1}}
+  ]}
+];
+const TOT = [["Cloud cost",275649,275372,0,277],["Backup jobs",11098,9512,55,1531],["Backup storage",2395,2395,0,0],["Budget lines",577,573,1,3],["License installations",177,174,0,3],["CMDB assets",123,119,0,4],["CMDB asset groups",21,20,0,1],["License entitlements",13,13,0,0],["License products",8,8,0,0]];
+
+const $ = id => document.getElementById(id);
+const icon = n => `icons/${n}.svg`;
+$("lane").innerHTML = ST.map(s => `<div class="st" id="s_${s.id}" style="--c:${s.c}"><h3><img src="${icon(s.ic)}" alt="">${s.n}</h3><div class="it">${s.it}</div><div class="slot" data-slot="${s.id}"></div></div>`).join("");
+$("scen").innerHTML = SC.map((s, i) => `<button id="sc_${s.id}" data-i="${i}" aria-pressed="false"><span class="tag">${s.s.split(" · ")[1]}</span><b>${s.t}</b><span>${s.s.split(" · ")[0]}</span></button>`).join("");
+$("totals").innerHTML = TOT.map(([n, t, s, q, m]) => {
+  const w = v => v ? Math.max(v / t * 100, 1.2) : 0, wq = w(q), wm = w(m);
+  return `<div class="trow"><span>${n}</span><div class="tbar"><i style="width:${100 - wq - wm}%;background:var(--bl)"></i><i style="width:${wq}%;background:var(--rd)"></i><i style="width:${wm}%;background:var(--am)"></i></div><span class="tnum">${t.toLocaleString("en-US")}</span></div>`;
+}).join("");
+
+let sc = 0, step = 0, timer = null;
+const stage = $("stage");
+function place() {
+  const S = SC[sc], st = S.steps[step], R = stage.getBoundingClientRect();
+  document.querySelectorAll(".tok").forEach((el, i) => {
+    const at = st.at[i];
+    const slot = at ? stage.querySelector(`[data-slot="${at}"]`) : null;
+    if (!slot) { el.style.opacity = 0; return; }
+    const b = slot.getBoundingClientRect(), dx = (Object.keys(st.at).length > 1 && st.at[0] === st.at[1]) ? (i ? 8 : -8) : 0, dy = dx ? (i ? 10 : -10) : 0;
+    const x = b.left - R.left + (b.width - el.offsetWidth) / 2 + dx, y = b.top - R.top + (b.height - el.offsetHeight) / 2 + dy;
+    el.style.transform = `translate(${x}px,${y}px)`;
+    el.style.opacity = "";
+    el.className = "tok " + (st.look[i] || "");
+  });
+}
+function render() {
+  const S = SC[sc], st = S.steps[step], L = st.L;
+  document.querySelectorAll(".scen button").forEach((b, i) => b.setAttribute("aria-pressed", i === sc));
+  const here = new Set(Object.values(st.at));
+  ST.forEach(s => $("s_" + s.id).classList.toggle("on", here.has(s.id)));
+  $("b_q").classList.toggle("on", here.has("q")); $("b_m").classList.toggle("on", here.has("m")); $("b_g").classList.toggle("on", here.has("g"));
+  const stn = ST.find(s => here.has(s.id));
+  $("where").textContent = `${S.t} · step ${step + 1} of ${S.steps.length}` + (stn ? ` · ${stn.n}` : "");
+  $("title").textContent = st.t; $("body").textContent = st.b;
+  const ic = st.ran[0].includes("_") && !st.ran[0].startsWith("nb_") && !st.ran[0].startsWith("usp") && !st.ran[0].startsWith("mir") && !st.ran[0].startsWith("lh_") && !st.ran[0].startsWith("sm_") && !st.ran[0].startsWith("rpt_") ? st.ran[0] : (st.ran[0].startsWith("nb_") ? NB : st.ran[0].startsWith("usp") ? "data_warehouse_64_item" : st.ran[0].startsWith("mir") ? "mirrored_generic_database_64_item" : st.ran[0].startsWith("lh_") ? "lakehouse_64_item" : st.ran[0].startsWith("sm_") ? "semantic_model_64_item" : st.ran[0].startsWith("rpt_") ? "report_64_item" : "sql_database_64_item");
+  const label = st.ran[0].includes("_48_color") ? (st.ran[0].startsWith("copilot") ? "Fabric AI Functions" : "OneLake shortcut") : st.ran[0];
+  $("ran").innerHTML = `<img src="${icon(ic)}" alt=""><b>${label}</b><span class="mono" style="color:var(--mut)">${st.ran[1]}</span>`;
+  $("recsrc").textContent = S.src;
+  $("rec").innerHTML = st.rec.map(([k, v, ch]) => `<tr class="${ch ? "ch" : ""}"><td>${k}</td><td>${v}</td></tr>`).join("");
+  const kept = L.kept || 0, q = L.q || 0, m = L.m || 0, inn = L.in || 0, g = L.g || 0;
+  $("eq").innerHTML = `<span>rows in</span><b>${inn}</b><span>=</span><span>kept</span><b>${kept}</b><span>+ quarantined</span><b>${q}</b><span>+ merged</span><b>${m}</b>` + (g ? `<span style="margin-left:6px">gaps</span><b>${g}</b>` : "");
+  const lit = new Set(L.lights || []);
+  $("lights").innerHTML = [[1, "source = Bronze"], [2, "Bronze = Silver + q + m"], [3, "Silver = Gold"]].map(([n, t]) => `<span class="lt ${lit.has(n) ? "ok" : "wait"}">${lit.has(n) ? "✓" : "…"} ${n} · ${t}</span>`).join("") + (L.done ? `<span class="lt ok">entity balanced · 0 lost</span>` : "");
+  $("bar").style.width = ((step + 1) / S.steps.length * 100) + "%";
+  $("count").textContent = `${step + 1} / ${S.steps.length}`;
+  $("back").disabled = step === 0;
+  place();
+}
+function load(i) {
+  sc = i; step = 0;
+  stage.querySelectorAll(".tok").forEach(t => t.remove());
+  SC[sc].toks.forEach(t => { const el = document.createElement("div"); el.className = "tok"; el.innerHTML = `<b>${t.b}</b><i>${t.i}</i>`; el.style.transition = "none"; stage.appendChild(el); });
+  render();
+  requestAnimationFrame(() => stage.querySelectorAll(".tok").forEach(t => t.style.transition = ""));
+}
+function next() {
+  if (step < SC[sc].steps.length - 1) { step++; render(); }
+  else if (timer) { if (sc < SC.length - 1) { load(sc + 1); } else stop(); }
+}
+function stop() { clearInterval(timer); timer = null; $("play").textContent = "▶ Play"; }
+function play() { if (timer) return stop(); $("play").textContent = "❚❚ Pause"; timer = setInterval(next, 2800); }
+$("next").onclick = () => { stop(); next(); };
+$("back").onclick = () => { stop(); if (step > 0) { step--; render(); } };
+$("reset").onclick = () => { stop(); load(sc); };
+$("play").onclick = play;
+$("scen").onclick = e => { const b = e.target.closest("button"); if (b) { stop(); load(+b.dataset.i); } };
+addEventListener("keydown", e => { if (e.key === "ArrowRight") { stop(); next(); } if (e.key === "ArrowLeft") { stop(); if (step > 0) { step--; render(); } } if (e.key === " ") { e.preventDefault(); play(); } });
+const ro = new ResizeObserver(place); ro.observe(stage);
+load(0);
+}
+</script>
+</body>
+</html>
