@@ -10,3 +10,5 @@ __pycache__/
 .venv/
 # CI-only evidence (the committed sample run is evidence/replay)
 evidence/ci/
+# rendered diagram pages (rebuild: make diagrams)
+docs/diagrams/src/*.html

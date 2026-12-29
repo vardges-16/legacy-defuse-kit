@@ -19,6 +19,7 @@ Start with the page for your role.
 | `data/source-to-target.md`, `data/dq-rules.md` | `mapping/source_to_target.yaml`, answer keys, replay evidence |
 | `data/kpi-catalogue.md`, `data/gold-data-dictionary.md` | `sm_finops` TMDL |
 | `data/profiling/*` | generated legacy data (`make profile`) |
+| `diagrams/01–04_*.png` | `diagrams/src/build.py` (numbers from an offline replay) |
 
 Everything else is written by hand. The plan as submitted ([blueprint](blueprint.md), [SAD](sad.md)) is kept
 unchanged for history; [architecture.md](architecture.md) lists what changed between plan and build.

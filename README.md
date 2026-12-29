@@ -4,7 +4,7 @@
 
 **AI-Accelerated Legacy-to-Fabric Modernization Factory**, team **de_dust2**. Zontique Corp's cost, CMDB, budget, license and backup data move out of five legacy systems into Microsoft Fabric, are cleaned with rules and gated AI, and a Trust Ledger proves that nothing was lost.
 
-![Architecture](docs/diagrams/architecture.png)
+![Architecture](docs/diagrams/01_architecture.png)
 
 ## Prove it in one minute (no Fabric needed)
 
@@ -19,6 +19,8 @@ Docs for every role: [docs/README.md](docs/README.md) · [executive summary](doc
 
 ## Results
 
+![What the clean data shows](docs/diagrams/03_results_dashboard.png)
+
 | Check | Result |
 |---|---|
 | Reconciliation (source = Bronze = Silver + quarantined + merged = Gold, rows and amounts, 9 entities) | 35 / 35 PASS |
@@ -29,6 +31,8 @@ Docs for every role: [docs/README.md](docs/README.md) · [executive summary](doc
 | Planted defect types handled | 50 / 50 ([DQ catalogue](docs/data/dq-rules.md)) |
 
 ## What runs where
+
+![Proving nothing got lost](docs/diagrams/02_trust_ledger.png)
 
 | Layer | Fabric item | Notes |
 |---|---|---|

@@ -1,0 +1,297 @@
+{
+"kpis": {
+"effective_cost_total": 2581544.8,
+"billed_cost_total": 2581544.8,
+"unallocated_effective_cost_by_month": {
+"2024-01": 2435.46,
+"2024-02": 2273.19,
+"2024-03": 2446.83,
+"2024-04": 2376.74,
+"2024-05": 2474.27,
+"2024-06": 2403.42,
+"2024-07": 2496.63,
+"2024-08": 2503.61,
+"2024-09": 2502.1,
+"2024-10": 4406.12,
+"2024-11": 5868.68,
+"2024-12": 6468.27,
+"2025-01": 6472.71,
+"2025-02": 5875.83,
+"2025-03": 6541.19,
+"2025-04": 6365.63,
+"2025-05": 6575.51,
+"2025-06": 7640.42,
+"2025-07": 7991.81,
+"2025-08": 7984.64,
+"2025-09": 7800.3,
+"2025-10": 8056.64,
+"2025-11": 7953.81,
+"2025-12": 8271.72,
+"2026-01": 8294.27,
+"2026-02": 7530.81,
+"2026-03": 8311.25,
+"2026-04": 8117.42,
+"2026-05": 8403.49,
+"2026-06": 8172.12,
+"2026-07": 8576.94,
+"2026-08": 8848.62,
+"2026-09": 8835.46,
+"2026-10": 9389.92
+},
+"unallocated_effective_cost_total": 210665.85,
+"shadow_it_cost": 210665.85,
+"annual_entitlement_cost": 1139080.0,
+"backup_storage_cost": 76760.25,
+"orphaned_backup_cost": 367.2
+},
+"checks": 86,
+"verdict": "ISSUED",
+"quarterly": {
+"2024Q1": {
+"CMDB_SCOPE": 102985.0,
+"NO_RESOURCE (commitment / credit)": 0.0,
+"UNALLOCATED": 7155.0
+},
+"2024Q2": {
+"CMDB_SCOPE": 126891.0,
+"NO_RESOURCE (commitment / credit)": 0.0,
+"UNALLOCATED": 7254.0
+},
+"2024Q3": {
+"CMDB_SCOPE": 155229.0,
+"NO_RESOURCE (commitment / credit)": 0.0,
+"UNALLOCATED": 7502.0
+},
+"2024Q4": {
+"CMDB_SCOPE": 173251.0,
+"NO_RESOURCE (commitment / credit)": 0.0,
+"UNALLOCATED": 16743.0
+},
+"2025Q1": {
+"CMDB_SCOPE": 188616.0,
+"NO_RESOURCE (commitment / credit)": 0.0,
+"UNALLOCATED": 18890.0
+},
+"2025Q2": {
+"CMDB_SCOPE": 201566.0,
+"NO_RESOURCE (commitment / credit)": 0.0,
+"UNALLOCATED": 20582.0
+},
+"2025Q3": {
+"CMDB_SCOPE": 225335.0,
+"NO_RESOURCE (commitment / credit)": 0.0,
+"UNALLOCATED": 23777.0
+},
+"2025Q4": {
+"CMDB_SCOPE": 240979.0,
+"NO_RESOURCE (commitment / credit)": 0.0,
+"UNALLOCATED": 24282.0
+},
+"2026Q1": {
+"CMDB_SCOPE": 262015.0,
+"NO_RESOURCE (commitment / credit)": 0.0,
+"UNALLOCATED": 24136.0
+},
+"2026Q2": {
+"CMDB_SCOPE": 274256.0,
+"NO_RESOURCE (commitment / credit)": 0.0,
+"UNALLOCATED": 24693.0
+},
+"2026Q3": {
+"CMDB_SCOPE": 304718.0,
+"NO_RESOURCE (commitment / credit)": -1500.0,
+"UNALLOCATED": 26261.0
+},
+"2026Q4": {
+"CMDB_SCOPE": 116537.0,
+"NO_RESOURCE (commitment / credit)": 0.0,
+"UNALLOCATED": 9390.0
+}
+},
+"by_provider": {
+"Google Cloud": 120058.0,
+"Microsoft": 2461487.0
+},
+"shadow_scopes": {
+"rg-legerp-data-prod-northeurope-001": 54033.0,
+"rg-ftpgw-web-prod-eastus2-001": 45983.0,
+"rg-sapfi-data-prod-westeurope-001": 42310.0,
+"rg-legerp-app-prod-northeurope-001": 42094.0,
+"rg-sapfi-app-prod-westeurope-001": 22371.0,
+"prj-mlsbx-d-data-77a1": 2326.0,
+"prj-genai-poc-d-app-3c09": 1550.0
+},
+"top_apps": {
+"EDPLAT": 584245.0,
+"ECOMM": 321952.0,
+"UNALLOCATED": 209166.0,
+"PLAT": 187901.0,
+"WMSYS": 146641.0,
+"MFGEXE": 143057.0,
+"CSDESK": 115713.0,
+"QMSYS": 99541.0
+},
+"quarantine": {
+"budget|NEGATIVE_AMOUNT": 1,
+"vm_backup_jobs|COMPLETED_WITH_SIZE_LE_0": 55
+},
+"merges": {
+"budget|DUPLICATE": 3,
+"cmdb_asset_groups|DUPLICATE": 1,
+"cmdb_assets|DUPLICATE": 4,
+"cost|EXPORT_RERUN": 277,
+"license_installations|DUPLICATE": 3,
+"vm_backup_jobs|FILE_OVERLAP": 1531
+},
+"gaps": {
+"budget|MISSING_MONTH": 2,
+"cost|MISSING_DAY": 1,
+"vm_backup_jobs|MISSING_DAILY_FILE": 3
+},
+"load": [
+{
+"layer": "bronze",
+"entity": "vm_backup_jobs",
+"rows_in": 11098,
+"row_count": 11098,
+"rows_quarantined": 0,
+"rows_merged": 0
+},
+{
+"layer": "bronze",
+"entity": "vm_backup_storage",
+"rows_in": 2395,
+"row_count": 2395,
+"rows_quarantined": 0,
+"rows_merged": 0
+},
+{
+"layer": "bronze",
+"entity": "cost",
+"rows_in": 275649,
+"row_count": 275649,
+"rows_quarantined": 0,
+"rows_merged": 0
+},
+{
+"layer": "bronze",
+"entity": "cmdb_assets",
+"rows_in": 123,
+"row_count": 123,
+"rows_quarantined": 0,
+"rows_merged": 0
+},
+{
+"layer": "bronze",
+"entity": "cmdb_asset_groups",
+"rows_in": 21,
+"row_count": 21,
+"rows_quarantined": 0,
+"rows_merged": 0
+},
+{
+"layer": "bronze",
+"entity": "budget",
+"rows_in": 577,
+"row_count": 577,
+"rows_quarantined": 0,
+"rows_merged": 0
+},
+{
+"layer": "bronze",
+"entity": "license_products",
+"rows_in": 8,
+"row_count": 8,
+"rows_quarantined": 0,
+"rows_merged": 0
+},
+{
+"layer": "bronze",
+"entity": "license_entitlements",
+"rows_in": 13,
+"row_count": 13,
+"rows_quarantined": 0,
+"rows_merged": 0
+},
+{
+"layer": "bronze",
+"entity": "license_installations",
+"rows_in": 177,
+"row_count": 177,
+"rows_quarantined": 0,
+"rows_merged": 0
+},
+{
+"layer": "silver",
+"entity": "cmdb_assets",
+"rows_in": 123,
+"row_count": 119,
+"rows_quarantined": 0,
+"rows_merged": 4
+},
+{
+"layer": "silver",
+"entity": "cmdb_asset_groups",
+"rows_in": 21,
+"row_count": 20,
+"rows_quarantined": 0,
+"rows_merged": 1
+},
+{
+"layer": "silver",
+"entity": "budget",
+"rows_in": 577,
+"row_count": 573,
+"rows_quarantined": 1,
+"rows_merged": 3
+},
+{
+"layer": "silver",
+"entity": "cost",
+"rows_in": 275649,
+"row_count": 275372,
+"rows_quarantined": 0,
+"rows_merged": 277
+},
+{
+"layer": "silver",
+"entity": "vm_backup_jobs",
+"rows_in": 11098,
+"row_count": 9512,
+"rows_quarantined": 55,
+"rows_merged": 1531
+},
+{
+"layer": "silver",
+"entity": "vm_backup_storage",
+"rows_in": 2395,
+"row_count": 2395,
+"rows_quarantined": 0,
+"rows_merged": 0
+},
+{
+"layer": "silver",
+"entity": "license_products",
+"rows_in": 8,
+"row_count": 8,
+"rows_quarantined": 0,
+"rows_merged": 0
+},
+{
+"layer": "silver",
+"entity": "license_entitlements",
+"rows_in": 13,
+"row_count": 13,
+"rows_quarantined": 0,
+"rows_merged": 0
+},
+{
+"layer": "silver",
+"entity": "license_installations",
+"rows_in": 177,
+"row_count": 174,
+"rows_quarantined": 0,
+"rows_merged": 3
+}
+]
+}

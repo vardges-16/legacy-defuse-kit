@@ -40,6 +40,9 @@ s2t:             ## check mapping/source_to_target.yaml against the code; render
 catalog:         ## KPI catalogue + Gold data dictionary from the sm_finops TMDL
 	ldk catalog
 
+diagrams:        ## redraw docs/diagrams/01-04 (needs playwright + Chrome)
+	python docs/diagrams/src/build.py
+
 docs: s2t catalog  ## regenerate every generated doc
 
 all: lint test replay verify s2t  ## everything CI runs

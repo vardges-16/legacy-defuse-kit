@@ -52,7 +52,7 @@ flowchart TB
   G1 --> DA --> FA
 ```
 
-Solid arrows carry data; dotted arrows are what each layer writes to the Trust Ledger. Rendered image: [diagrams/architecture.png](diagrams/architecture.png).
+Solid arrows carry data; dotted arrows are what each layer writes to the Trust Ledger. Rendered images: [architecture](diagrams/01_architecture.png) · [Trust Ledger](diagrams/02_trust_ledger.png) · [results](diagrams/03_results_dashboard.png) · [data model and AI gate](diagrams/04_data_model_ai.png).
 
 ## Layers and items
 
